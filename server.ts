@@ -1463,6 +1463,7 @@ const EXCLUDED_ZIP_PATHS = new Set([
   'public/assets/aistudio/IMG-20261021-WA0023_f5b1e92c.jpg',
   'public/assets/aistudio/230_9b05a5c0.PNG',
   'public/assets/aistudio/5657_ace46a38.PNG',
+  'public/assets/aistudio/20261201_114829_5f64e7fa.heic',
 ]);
 
 function shouldExcludeFromZip(relPosixPath: string, excludeTopDirs: Set<string>, excludePaths: Set<string>): boolean {
@@ -1677,6 +1678,7 @@ const EXCLUDED_DIST_ZIP_PATHS = new Set([
   'assets/aistudio/IMG-20261021-WA0023_f5b1e92c.jpg',
   'assets/aistudio/230_9b05a5c0.PNG',
   'assets/aistudio/5657_ace46a38.PNG',
+  'assets/aistudio/20261201_114829_5f64e7fa.heic',
 ]);
 
 app.get('/api/download/full-project.zip', (_req, res) => {

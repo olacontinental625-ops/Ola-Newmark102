@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { OlaLogoMark } from './OlaLogoMark';
 import { X, Lock, FileText, CheckCircle2, Download, ShieldCheck, Eye, Compass } from 'lucide-react';
 
 interface DocumentVaultModalProps {
@@ -17,8 +18,8 @@ export const DocumentVaultModal: React.FC<DocumentVaultModalProps> = ({
       <div className="relative w-full max-w-4xl bg-[#071A2B] border border-[#1E486A] rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
         {/* Header */}
         <div className="px-6 py-4 border-b border-[#1E486A]/50 bg-[#051421] flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <Lock className="w-5 h-5 text-[#C5A880]" />
+          <div className="flex items-center gap-3">
+            <OlaLogoMark variant="navbar" />
             <div>
               <h3 className="text-base sm:text-lg font-bold font-display text-[#FAF4E8]">
                 Ola Continental Client Document Vault

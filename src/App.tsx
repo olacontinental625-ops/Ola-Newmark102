@@ -246,8 +246,8 @@ export default function App() {
   const isHome = currentPage === 'home';
 
   return (
-    <div className={`min-h-screen flex flex-col font-sans selection:bg-[#2563eb] selection:text-white transition-colors duration-300 ${
-      isHome ? 'bg-[#181a20] text-slate-100' : 'bg-[#07132b] text-[#F0F6FF]'
+    <div className={`min-h-screen flex flex-col font-sans selection:bg-[#d4af37] selection:text-[#090e17] transition-colors duration-300 ${
+      isHome ? 'bg-[#090e17] text-[#f4f5f7]' : 'bg-[#090e17] text-[#f4f5f7]'
     }`}>
       {/* 3-Zone Sticky Navigation Bar */}
       <Navbar
@@ -268,7 +268,7 @@ export default function App() {
             directly to that specific section as an independent page.
            ========================================================================= */}
         {currentPage === 'home' && (
-          <div className="relative bg-[#0b1322] min-h-screen">
+          <div className="relative bg-[#090e17] min-h-screen">
             {/* Full-Bleed Homepage Twilight Villa Background */}
             <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
               <img
@@ -276,11 +276,11 @@ export default function App() {
                 alt=""
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#09101f]/65 via-[#0e1729]/72 to-[#09101f]/88" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#090e17]/70 via-[#090e17]/80 to-[#090e17]/95" />
             </div>
 
             <div className="relative z-10">
-              {/* Split Hero: Text with Logo Design Concept on Left, Uploadable Video on Right */}
+              {/* Split Editorial Hero */}
               <VideoHero
                 onExploreProperties={() => navigateTo('properties')}
                 onOpenConstructions={() => navigateTo('constructions')}
@@ -288,298 +288,350 @@ export default function App() {
                 onOpenViewing={() => handleBookViewing(null)}
               />
 
-              {/* Homepage Department Showcase Portals over Twilight Background */}
-              <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                <div className="max-w-3xl">
-                  <div className="mb-4">
-                    <OlaLogoMark variant="section" />
+              {/* Signature Properties Showcase — Immediate Luxury Brokerage Presence */}
+              {allProperties.length > 0 && (
+                <section className="pt-20 pb-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div className="max-w-2xl">
+                      <div className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#d4af37] mb-2">
+                        CURATED ACQUISITIONS · OGBOMOSO &amp; LAGOS
+                      </div>
+                      <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight">
+                        Signature Properties Portfolio
+                      </h2>
+                      <p className="mt-3 text-sm text-slate-300 leading-relaxed font-light">
+                        Selected residential duplexes, yield-focused student residences, and titled commercial holdings inspected by Engineer Samuel Aleji.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 shrink-0">
+                      <button
+                        onClick={() => setIsMatcherOpen(true)}
+                        className="px-4 py-2.5 text-xs font-semibold text-slate-200 hover:text-white bg-[#0e1522]/90 hover:bg-[#162033] border border-white/15 hover:border-[#d4af37]/50 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
+                        <span>Property Matcher</span>
+                      </button>
+                      <button
+                        onClick={() => navigateTo('properties')}
+                        className="px-5 py-2.5 text-xs font-semibold text-[#090e17] bg-[#d4af37] hover:bg-[#e5c158] rounded-xl transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-[#d4af37]/15"
+                      >
+                        <span>Explore Full Portfolio ({allProperties.length})</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
-                  <div className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#38bdf8] mb-2 flex items-center gap-2">
-                    <span>ARCHITECTURAL &amp; CIVIL ENGINEERING DIVISIONS</span>
-                    <span aria-hidden="true" className="text-slate-500">·</span>
-                    <span className="font-data text-xs text-slate-400">ESTABLISHED 2006</span>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    {allProperties.slice(0, 3).map((property) => (
+                      <PropertyCard
+                        key={property.id}
+                        property={property}
+                        onSelect={(p) => setSelectedPropertyForDetail(p)}
+                        onBookViewing={(p) => handleBookViewing(p)}
+                        isCompared={comparedProperties.some((cp) => cp.id === property.id)}
+                        onToggleCompare={handleToggleCompare}
+                      />
+                    ))}
                   </div>
-                  <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
-                    Explore Ola Continental Divisions
-                  </h2>
-                  <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-                    Under the leadership of Engineer Samuel Aleji, Ola Continental delivers certified real estate brokerage and turnkey building construction across Ogbomoso and Lagos. Explore each dedicated division below.
-                  </p>
+                </section>
+              )}
+
+              {/* Homepage Department Showcase Portals */}
+              <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10 mt-10">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                  <div className="max-w-3xl">
+                    <div className="mb-4">
+                      <OlaLogoMark variant="section" />
+                    </div>
+                    <div className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#d4af37] mb-2 flex items-center gap-2">
+                      <span>ARCHITECTURAL &amp; CIVIL ENGINEERING DIVISIONS</span>
+                      <span aria-hidden="true" className="text-white/25">·</span>
+                      <span className="font-data text-xs text-slate-400">ESTABLISHED 2006</span>
+                    </div>
+                    <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight">
+                      Explore Ola Continental Divisions
+                    </h2>
+                    <p className="mt-3 text-sm text-slate-300 leading-relaxed font-light">
+                      Under the leadership of Engineer Samuel Aleji, Ola Continental delivers certified real estate brokerage and turnkey building construction across Ogbomoso and Lagos. Explore each dedicated division below.
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-3 shrink-0">
+                    <button
+                      onClick={() => navigateTo('properties')}
+                      className="px-5 py-2.5 text-xs font-semibold text-white bg-[#0e1522] hover:bg-[#162033] border border-white/15 hover:border-[#d4af37]/50 rounded-xl transition-all flex items-center gap-2 cursor-pointer"
+                    >
+                      <span>Browse All Listings</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#d4af37]" />
+                    </button>
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={() => navigateTo('properties')}
-                    className="px-5 py-2.5 text-xs font-semibold text-white bg-[#b91c1c] hover:bg-[#991b1b] rounded-xl transition-all flex items-center gap-2 cursor-pointer shadow-lg"
+                {/* Grid of 6 Luxury Portal Cards in Obsidian Glass */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                  {/* Portal Card 1: About Us */}
+                  <div
+                    onClick={() => navigateTo('about')}
+                    className="group bg-[#0e1522]/90 backdrop-blur-xl border border-white/10 hover:border-[#d4af37]/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/60 cursor-pointer flex flex-col justify-between"
                   >
-                    <span>Browse All Listings</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Grid of 6 Luxury Portal Cards in Architectural Slate Grey */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {/* Portal Card 1: About Us */}
-                <div
-                  onClick={() => navigateTo('about')}
-                  className="group bg-[#1b202c]/88 backdrop-blur-md border border-slate-600/60 hover:border-[#38bdf8]/70 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-slate-950/60 cursor-pointer flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative aspect-[16/9] bg-[#181a20] overflow-hidden">
-                      <img
-                        src="/assets/aistudio/910713664_1455940486721545_188622865862031933_n_c003821d.jpg"
-                        alt="Ola Continental Corporate Headquarters Building"
-                        loading="lazy"
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#222630] via-transparent to-black/25" />
-                    </div>
-                    <div className="p-7 pt-5">
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="text-[10px] font-semibold tracking-widest uppercase text-[#38bdf8] bg-[#181a20]/80 border border-slate-700 px-2.5 py-1 rounded-md">
-                          Since 2006 · CAC BN: 3189204
-                        </span>
-                        <Award className="w-5 h-5 text-[#38bdf8] group-hover:scale-110 transition-transform" />
+                    <div>
+                      <div className="relative aspect-[16/10] bg-[#090e17] overflow-hidden">
+                        <img
+                          src="/assets/aistudio/910713664_1455940486721545_188622865862031933_n_c003821d.jpg"
+                          alt="Ola Continental Corporate Headquarters Building"
+                          loading="lazy"
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-black/20" />
                       </div>
-                      <h3 className="font-display text-2xl font-bold text-white group-hover:text-[#38bdf8] transition-colors mb-3">
-                        About Us
-                      </h3>
-                      <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
-                        Discover our 19-year legacy under Engineer Samuel Aleji, established in 2006. Learn about his civil engineering discipline, 180+ completed homes, 45+ student hostels, and executive leadership.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-7 pb-7 pt-5 border-t border-slate-700/60 flex items-center justify-between text-xs font-semibold text-[#38bdf8] group-hover:text-white transition-colors">
-                    <span>Read About Us &amp; Our 19-Year Story</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-
-                {/* Portal Card 2: Constructions (Ongoing & Finished Properties) */}
-                <div
-                  onClick={() => navigateTo('constructions')}
-                  className="group bg-[#1b202c]/88 backdrop-blur-md border border-slate-600/60 hover:border-[#38bdf8]/70 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-slate-950/60 cursor-pointer flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative aspect-[16/9] bg-[#181a20] overflow-hidden">
-                      <img
-                        src="/assets/aistudio/Real_Estate_flyer_design_background_a74e8250.jpg"
-                        alt="Finished Contemporary Luxury Duplex by Ola Continental"
-                        loading="lazy"
-                        className="w-full h-full object-cover object-[50%_60%] group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#222630] via-transparent to-black/25" />
-                    </div>
-                    <div className="p-7 pt-5">
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="text-[10px] font-semibold tracking-widest uppercase text-[#4ade80] bg-[#181a20]/80 border border-slate-700 px-2.5 py-1 rounded-md">
-                          Ongoing &amp; Finished Works
-                        </span>
-                        <HardHat className="w-5 h-5 text-[#4ade80] group-hover:scale-110 transition-transform" />
+                      <div className="p-7 pt-5">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[11px] font-semibold tracking-[0.15em] uppercase text-[#d4af37]">
+                            Since 2006 · CAC BN: 3189204
+                          </span>
+                          <Award className="w-4 h-4 text-[#d4af37] group-hover:scale-110 transition-transform" />
+                        </div>
+                        <h3 className="font-display text-2xl font-semibold text-white group-hover:text-[#e5c158] transition-colors mb-2.5">
+                          About Us
+                        </h3>
+                        <p className="text-xs text-slate-300 leading-relaxed line-clamp-3 font-light">
+                          Discover our 19-year legacy under Engineer Samuel Aleji, established in 2006. Learn about his civil engineering discipline, 180+ completed homes, 45+ student hostels, and executive leadership.
+                        </p>
                       </div>
-                      <h3 className="font-display text-2xl font-bold text-white group-hover:text-[#38bdf8] transition-colors mb-3">
-                        Constructions &amp; Finished Properties
-                      </h3>
-                      <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
-                        Inspect active building sites currently worked on alongside completed turnkey duplexes, student hostels, industrial weighbridges, and corporate estates.
-                      </p>
+                    </div>
+                    <div className="px-7 pb-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37] group-hover:text-[#e5c158] transition-colors">
+                      <span>Read About Us &amp; Our 19-Year Story</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
-                  <div className="px-7 pb-7 pt-5 border-t border-slate-700/60 flex items-center justify-between text-xs font-semibold text-[#4ade80] group-hover:text-white transition-colors">
-                    <span>Open Constructions Portfolio</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
 
-                {/* Portal Card 3: Verified Properties Repository */}
-                <div
-                  onClick={() => navigateTo('properties')}
-                  className="group bg-[#1b202c]/88 backdrop-blur-md border border-slate-600/60 hover:border-[#38bdf8]/70 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-slate-950/60 cursor-pointer flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative aspect-[16/9] bg-[#181a20] overflow-hidden">
-                      <img
-                        src="/assets/aistudio/907264287466848862_5d01df1c.jpg"
-                        alt="Modern Executive Residence — Verified Properties Repository"
-                        loading="lazy"
-                        className="w-full h-full object-cover object-[50%_65%] group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#222630] via-transparent to-black/25" />
-                    </div>
-                    <div className="p-7 pt-5">
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="text-[10px] font-semibold tracking-widest uppercase text-[#38bdf8] bg-[#181a20]/80 border border-slate-700 px-2.5 py-1 rounded-md">
-                          15+ Verified Listings
-                        </span>
-                        <Building2 className="w-5 h-5 text-[#38bdf8] group-hover:scale-110 transition-transform" />
-                      </div>
-                      <h3 className="font-display text-2xl font-bold text-white group-hover:text-[#38bdf8] transition-colors mb-3">
-                        Verified Properties Repository
-                      </h3>
-                      <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
-                        Explore active student hostels, modern bungalows, executive duplexes, commercial land, and fertile farms across Ogbomoso and Lagos corridors with live GPS beacon coordinates.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-7 pb-7 pt-5 border-t border-slate-700/60 flex items-center justify-between text-xs font-semibold text-[#38bdf8] group-hover:text-white transition-colors">
-                    <span>Open Properties Page</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-
-                {/* Portal Card 4: Operating Corridors & Zones */}
-                <div
-                  onClick={() => navigateTo('corridors')}
-                  className="group bg-[#1b202c]/88 backdrop-blur-md border border-slate-600/60 hover:border-[#38bdf8]/70 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-slate-950/60 cursor-pointer flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative aspect-[16/9] bg-[#181a20] overflow-hidden">
-                      <img
-                        src="/assets/aistudio/IMG-20261031-WA0097_f6d3f6dd.jpg"
-                        alt="Operating Corridors in Ogbomoso and Lagos"
-                        loading="lazy"
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#222630] via-transparent to-black/25" />
-                    </div>
-                    <div className="p-7 pt-5">
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="text-[10px] font-semibold tracking-widest uppercase text-slate-300 bg-[#181a20]/80 border border-slate-700 px-2.5 py-1 rounded-md">
-                          Ogbomoso &amp; Lagos
-                        </span>
-                        <MapPin className="w-5 h-5 text-[#38bdf8] group-hover:scale-110 transition-transform" />
-                      </div>
-                      <h3 className="font-display text-2xl font-bold text-white group-hover:text-[#38bdf8] transition-colors mb-3">
-                        Operating Corridors &amp; Zones
-                      </h3>
-                      <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
-                        Strategic geospatial zoning across LAUTECH Hospital quarters, Under-G student rentals, Adenike, Aroje Industrial Highway, Takie, and Mushin Commercial District.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-7 pb-7 pt-5 border-t border-slate-700/60 flex items-center justify-between text-xs font-semibold text-[#38bdf8] group-hover:text-white transition-colors">
-                    <span>Explore Corridors</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-
-                {/* Portal Card 5: Client Sign Up & Ask Ola AI Access */}
-                <div
-                  onClick={() => navigateTo('customer-login')}
-                  className="group bg-[#1b202c]/88 backdrop-blur-md border border-slate-600/60 hover:border-[#F5C451]/70 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-slate-950/60 cursor-pointer flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative aspect-[16/9] bg-[#181a20] overflow-hidden">
-                      <img
-                        src="/assets/aistudio/907264287466848862_5d01df1c.jpg"
-                        alt="Client Property Consultation & Ask Ola AI Portal"
-                        loading="lazy"
-                        className="w-full h-full object-cover object-[50%_65%] group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#222630] via-transparent to-black/25" />
-                    </div>
-                    <div className="p-7 pt-5">
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="text-[10px] font-semibold tracking-widest uppercase text-[#F5C451] bg-[#181a20]/80 border border-slate-700 px-2.5 py-1 rounded-md">
-                          Nigeria &amp; Diaspora Access
-                        </span>
-                        <UserCheck className="w-5 h-5 text-[#F5C451] group-hover:scale-110 transition-transform" />
-                      </div>
-                      <h3 className="font-display text-2xl font-bold text-white group-hover:text-[#F5C451] transition-colors mb-3">
-                        Customer Sign Up &amp; Ask Ola AI
-                      </h3>
-                      <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
-                        Register with your Full Name, Phone, Email, and WhatsApp Number to unlock personalized Ola AI real estate and construction guidance across Nigeria and abroad.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-7 pb-7 pt-5 border-t border-slate-700/60 flex items-center justify-between text-xs font-semibold text-[#F5C451] group-hover:text-white transition-colors">
-                    <span>Sign Up or Access Portal</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-
-                {/* Portal Card 6: Real Estate & Civil Engineering Blogs */}
-                <div
-                  onClick={() => navigateTo('blogs')}
-                  className="group bg-[#1b202c]/88 backdrop-blur-md border border-slate-600/60 hover:border-[#38bdf8]/70 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-slate-950/60 cursor-pointer flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative aspect-[16/9] bg-[#181a20] overflow-hidden">
-                      <img
-                        src="/assets/aistudio/IMG-20261031-WA0089_fc7755dc.jpg"
-                        alt="Real Estate & Civil Engineering Field Journal"
-                        loading="lazy"
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#222630] via-transparent to-black/25" />
-                    </div>
-                    <div className="p-7 pt-5">
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="text-[10px] font-semibold tracking-widest uppercase text-[#38bdf8] bg-[#181a20]/80 border border-slate-700 px-2.5 py-1 rounded-md flex items-center gap-1.5">
-                          <BookOpen className="w-3.5 h-3.5 text-[#38bdf8]" />
-                          <span>Field Journal</span>
-                        </span>
-                        <span className="text-[10px] text-slate-400 font-mono">Articles</span>
-                      </div>
-                      <h3 className="font-display text-2xl font-bold text-white group-hover:text-[#38bdf8] transition-colors mb-3">
-                        Real Estate &amp; Construction Blogs
-                      </h3>
-                      <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
-                        Technical guides written by Engineer Samuel Aleji covering Oyo State cadastral charting, LAUTECH student hostel ROI, BS 8110 structural standards, and remote diaspora building protocols.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-7 pb-7 pt-5 border-t border-slate-700/60 flex items-center justify-between text-xs font-semibold text-[#38bdf8] group-hover:text-white transition-colors">
-                    <span>Read Editorial Blogs</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Quick Inquiry Callout Strip over Twilight Background */}
-              <div className="mt-14 bg-[#1b202c]/88 backdrop-blur-md border border-slate-600/60 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
-                <div className="space-y-1.5 text-center md:text-left">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#38bdf8] flex items-center gap-2 justify-center md:justify-start">
-                    <HardHat className="w-4 h-4 text-[#4ade80]" />
-                    <span>Real Estate & Civil Construction Desk</span>
-                  </div>
-                  <h4 className="font-display text-xl font-bold text-white">
-                    Need Custom Building Works or Verified Land Acquisition?
-                  </h4>
-                  <p className="text-xs text-slate-300 max-w-xl">
-                    Reach Engineer Samuel Aleji directly for structural engineering consultations, student hostel developments, or dedicated diaspora inspection reports.
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-                  <button
+                  {/* Portal Card 2: Constructions (Ongoing & Finished Properties) */}
+                  <div
                     onClick={() => navigateTo('constructions')}
-                    className="px-4 py-2.5 text-xs font-semibold text-white bg-[#b91c1c] hover:bg-[#991b1b] rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 shadow-md"
+                    className="group bg-[#0e1522]/90 backdrop-blur-xl border border-white/10 hover:border-[#d4af37]/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/60 cursor-pointer flex flex-col justify-between"
                   >
-                    <HardHat className="w-3.5 h-3.5" />
-                    <span>Explore Constructions</span>
-                  </button>
-                  <button
-                    onClick={() => setIsChatOpen(true)}
-                    className="px-4 py-2.5 text-xs font-semibold text-slate-200 bg-[#181a20] hover:bg-[#282c37] border border-slate-700 rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
+                    <div>
+                      <div className="relative aspect-[16/10] bg-[#090e17] overflow-hidden">
+                        <img
+                          src="/assets/aistudio/Real_Estate_flyer_design_background_a74e8250.jpg"
+                          alt="Finished Contemporary Luxury Duplex by Ola Continental"
+                          loading="lazy"
+                          className="w-full h-full object-cover object-[50%_60%] group-hover:scale-105 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-black/20" />
+                      </div>
+                      <div className="p-7 pt-5">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[11px] font-semibold tracking-[0.15em] uppercase text-[#34d399]">
+                            Ongoing &amp; Finished Works
+                          </span>
+                          <HardHat className="w-4 h-4 text-[#34d399] group-hover:scale-110 transition-transform" />
+                        </div>
+                        <h3 className="font-display text-2xl font-semibold text-white group-hover:text-[#e5c158] transition-colors mb-2.5">
+                          Constructions &amp; Finished Properties
+                        </h3>
+                        <p className="text-xs text-slate-300 leading-relaxed line-clamp-3 font-light">
+                          Inspect active building sites currently worked on alongside completed turnkey duplexes, student hostels, industrial weighbridges, and corporate estates.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="px-7 pb-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37] group-hover:text-[#e5c158] transition-colors">
+                      <span>Open Constructions Portfolio</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+
+                  {/* Portal Card 3: Verified Properties Repository */}
+                  <div
+                    onClick={() => navigateTo('properties')}
+                    className="group bg-[#0e1522]/90 backdrop-blur-xl border border-white/10 hover:border-[#d4af37]/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/60 cursor-pointer flex flex-col justify-between"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#38bdf8]" />
-                    <span>Ask Ola AI</span>
-                  </button>
-                  <a
-                    href="https://wa.me/2348033848107?text=Hello%20Engineer%20Samuel%20Aleji,%20I%20am%20inquiring%20about%20Ola%20Continental%20Properties%20and%20Construction"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2.5 text-xs font-semibold text-[#4ade80] bg-[#181a20] border border-[#4ade80]/40 hover:border-[#4ade80] rounded-xl transition-colors flex items-center gap-2"
+                    <div>
+                      <div className="relative aspect-[16/10] bg-[#090e17] overflow-hidden">
+                        <img
+                          src="/assets/aistudio/907264287466848862_5d01df1c.jpg"
+                          alt="Modern Executive Residence — Verified Properties Repository"
+                          loading="lazy"
+                          className="w-full h-full object-cover object-[50%_65%] group-hover:scale-105 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-black/20" />
+                      </div>
+                      <div className="p-7 pt-5">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[11px] font-semibold tracking-[0.15em] uppercase text-[#d4af37]">
+                            {allProperties.length}+ Verified Listings
+                          </span>
+                          <Building2 className="w-4 h-4 text-[#d4af37] group-hover:scale-110 transition-transform" />
+                        </div>
+                        <h3 className="font-display text-2xl font-semibold text-white group-hover:text-[#e5c158] transition-colors mb-2.5">
+                          Verified Properties Repository
+                        </h3>
+                        <p className="text-xs text-slate-300 leading-relaxed line-clamp-3 font-light">
+                          Explore active student hostels, modern bungalows, executive duplexes, commercial land, and fertile farms across Ogbomoso and Lagos corridors with live GPS beacon coordinates.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="px-7 pb-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37] group-hover:text-[#e5c158] transition-colors">
+                      <span>Open Properties Page</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+
+                  {/* Portal Card 4: Operating Corridors & Zones */}
+                  <div
+                    onClick={() => navigateTo('corridors')}
+                    className="group bg-[#0e1522]/90 backdrop-blur-xl border border-white/10 hover:border-[#d4af37]/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/60 cursor-pointer flex flex-col justify-between"
                   >
-                    <Phone className="w-3.5 h-3.5" />
-                    <span>WhatsApp: 0803 384 8107</span>
-                  </a>
+                    <div>
+                      <div className="relative aspect-[16/10] bg-[#090e17] overflow-hidden">
+                        <img
+                          src="/assets/aistudio/IMG-20261031-WA0097_f6d3f6dd.jpg"
+                          alt="Operating Corridors in Ogbomoso and Lagos"
+                          loading="lazy"
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-black/20" />
+                      </div>
+                      <div className="p-7 pt-5">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[11px] font-semibold tracking-[0.15em] uppercase text-[#d4af37]">
+                            Ogbomoso &amp; Lagos
+                          </span>
+                          <MapPin className="w-4 h-4 text-[#d4af37] group-hover:scale-110 transition-transform" />
+                        </div>
+                        <h3 className="font-display text-2xl font-semibold text-white group-hover:text-[#e5c158] transition-colors mb-2.5">
+                          Operating Corridors &amp; Zones
+                        </h3>
+                        <p className="text-xs text-slate-300 leading-relaxed line-clamp-3 font-light">
+                          Strategic geospatial zoning across LAUTECH Hospital quarters, Under-G student rentals, Adenike, Aroje Industrial Highway, Takie, and Mushin Commercial District.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="px-7 pb-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37] group-hover:text-[#e5c158] transition-colors">
+                      <span>Explore Corridors</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+
+                  {/* Portal Card 5: Client Sign Up & Ask Ola AI Access */}
+                  <div
+                    onClick={() => navigateTo('customer-login')}
+                    className="group bg-[#0e1522]/90 backdrop-blur-xl border border-white/10 hover:border-[#d4af37]/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/60 cursor-pointer flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative aspect-[16/10] bg-[#090e17] overflow-hidden">
+                        <img
+                          src="/assets/aistudio/907264287466848862_5d01df1c.jpg"
+                          alt="Client Property Consultation & Ask Ola AI Portal"
+                          loading="lazy"
+                          className="w-full h-full object-cover object-[50%_65%] group-hover:scale-105 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-black/20" />
+                      </div>
+                      <div className="p-7 pt-5">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[11px] font-semibold tracking-[0.15em] uppercase text-[#e5c158]">
+                            Nigeria &amp; Diaspora Access
+                          </span>
+                          <UserCheck className="w-4 h-4 text-[#e5c158] group-hover:scale-110 transition-transform" />
+                        </div>
+                        <h3 className="font-display text-2xl font-semibold text-white group-hover:text-[#e5c158] transition-colors mb-2.5">
+                          Customer Sign Up &amp; Ask Ola AI
+                        </h3>
+                        <p className="text-xs text-slate-300 leading-relaxed line-clamp-3 font-light">
+                          Register with your Full Name, Phone, Email, and WhatsApp Number to unlock personalized Ola AI real estate and construction guidance across Nigeria and abroad.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="px-7 pb-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37] group-hover:text-[#e5c158] transition-colors">
+                      <span>Sign Up or Access Portal</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+
+                  {/* Portal Card 6: Real Estate & Civil Engineering Blogs */}
+                  <div
+                    onClick={() => navigateTo('blogs')}
+                    className="group bg-[#0e1522]/90 backdrop-blur-xl border border-white/10 hover:border-[#d4af37]/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/60 cursor-pointer flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative aspect-[16/10] bg-[#090e17] overflow-hidden">
+                        <img
+                          src="/assets/aistudio/IMG-20261031-WA0089_fc7755dc.jpg"
+                          alt="Real Estate & Civil Engineering Field Journal"
+                          loading="lazy"
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-black/20" />
+                      </div>
+                      <div className="p-7 pt-5">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[11px] font-semibold tracking-[0.15em] uppercase text-[#d4af37] flex items-center gap-1.5">
+                            <BookOpen className="w-3.5 h-3.5" />
+                            <span>Field Journal</span>
+                          </span>
+                          <span className="text-[11px] text-slate-400 font-data uppercase tracking-wider">Articles</span>
+                        </div>
+                        <h3 className="font-display text-2xl font-semibold text-white group-hover:text-[#e5c158] transition-colors mb-2.5">
+                          Real Estate &amp; Construction Blogs
+                        </h3>
+                        <p className="text-xs text-slate-300 leading-relaxed line-clamp-3 font-light">
+                          Technical guides written by Engineer Samuel Aleji covering Oyo State cadastral charting, LAUTECH student hostel ROI, BS 8110 structural standards, and remote diaspora building protocols.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="px-7 pb-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37] group-hover:text-[#e5c158] transition-colors">
+                      <span>Read Editorial Blogs</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </section>
+
+                {/* Private Consultation & Direct Desk Callout Strip */}
+                <div className="mt-14 bg-[#0e1522]/92 backdrop-blur-xl border border-[#d4af37]/30 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+                  <div className="space-y-2 text-center md:text-left">
+                    <div className="flex justify-center md:justify-start mb-1">
+                      <OlaLogoMark variant="navbar" />
+                    </div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d4af37] flex items-center gap-2 justify-center md:justify-start">
+                      <HardHat className="w-3.5 h-3.5 text-[#34d399]" />
+                      <span>Real Estate &amp; Civil Construction Desk</span>
+                    </div>
+                    <h4 className="font-display text-2xl font-semibold text-white">
+                      Need Custom Building Works or Verified Land Acquisition?
+                    </h4>
+                    <p className="text-xs text-slate-300 max-w-xl font-light leading-relaxed">
+                      Reach Engineer Samuel Aleji directly for structural engineering consultations, student hostel developments, or dedicated diaspora inspection reports.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+                    <button
+                      onClick={() => navigateTo('constructions')}
+                      className="px-5 py-2.5 text-xs font-semibold text-[#090e17] bg-[#d4af37] hover:bg-[#e5c158] rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 shadow-lg shadow-[#d4af37]/15"
+                    >
+                      <HardHat className="w-3.5 h-3.5" />
+                      <span>Explore Constructions</span>
+                    </button>
+                    <button
+                      onClick={() => setIsChatOpen(true)}
+                      className="px-4 py-2.5 text-xs font-semibold text-slate-200 bg-[#090e17] hover:bg-[#162033] border border-white/15 hover:border-[#d4af37]/50 rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
+                      <span>Ask Ola AI</span>
+                    </button>
+                    <a
+                      href="https://wa.me/2348033848107?text=Hello%20Engineer%20Samuel%20Aleji,%20I%20am%20inquiring%20about%20Ola%20Continental%20Properties%20and%20Construction"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 text-xs font-semibold text-[#34d399] bg-[#090e17] border border-[#34d399]/35 hover:border-[#34d399] rounded-xl transition-colors flex items-center gap-2"
+                    >
+                      <Phone className="w-3.5 h-3.5" />
+                      <span>WhatsApp: 0803 384 8107</span>
+                    </a>
+                  </div>
+                </div>
+              </section>
 
               {/* Dedicated Homepage Blog Section */}
               <BlogsSection
@@ -599,26 +651,26 @@ export default function App() {
             division, dual portraits, and animated reel collage.
            ========================================================================= */}
         {currentPage === 'about' && (
-          <div className="min-h-[80vh] bg-[#07132b]">
+          <div className="min-h-[80vh] bg-[#090e17]">
             {/* Dedicated Page Breadcrumb Banner */}
-            <div className="bg-[#0b1e42] border-b border-[#1d4ed8]/30 py-5 px-4 sm:px-6 lg:px-8">
+            <div className="bg-[#0e1522] border-b border-white/10 py-4 px-4 sm:px-6 lg:px-8">
               <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs sm:text-sm text-[#bfdbfe]">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
                   <button
                     onClick={() => navigateTo('home')}
-                    className="hover:text-[#38bdf8] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
+                    className="hover:text-[#e5c158] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
                   >
-                    <ArrowLeft className="w-4 h-4 text-[#38bdf8]" />
+                    <ArrowLeft className="w-4 h-4 text-[#d4af37]" />
                     <span>Homepage</span>
                   </button>
-                  <span className="text-white/30">/</span>
-                  <span className="text-[#38bdf8] font-semibold">About Us · Ola Continental &amp; Engineer Samuel Aleji Profile</span>
+                  <span className="text-white/25">/</span>
+                  <span className="text-[#d4af37] font-semibold">About Us · Ola Continental &amp; Engineer Samuel Aleji Profile</span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => navigateTo('constructions')}
-                    className="text-xs font-medium text-[#bfdbfe] hover:text-white transition-colors cursor-pointer"
+                    className="text-xs font-medium text-slate-300 hover:text-[#e5c158] transition-colors cursor-pointer"
                   >
                     Constructions Portfolio →
                   </button>
@@ -635,32 +687,31 @@ export default function App() {
         )}
 
         {/* =========================================================================
-            VIEW 3: DEDICATED PROPERTIES PAGE (Royal Blue & Light Blue Theme)
-            Full Search, Filters, Repository Cards with authentic construction assets.
+            VIEW 3: DEDICATED PROPERTIES PAGE
            ========================================================================= */}
         {currentPage === 'properties' && (
-          <div className="min-h-[80vh] bg-[#07132b]">
+          <div className="min-h-[80vh] bg-[#090e17]">
             {/* Dedicated Page Breadcrumb Banner */}
-            <div className="bg-[#0b1e42] border-b border-[#1d4ed8]/30 py-5 px-4 sm:px-6 lg:px-8">
+            <div className="bg-[#0e1522] border-b border-white/10 py-4 px-4 sm:px-6 lg:px-8">
               <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs sm:text-sm text-[#bfdbfe]">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
                   <button
                     onClick={() => navigateTo('home')}
-                    className="hover:text-[#38bdf8] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
+                    className="hover:text-[#e5c158] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
                   >
-                    <ArrowLeft className="w-4 h-4 text-[#38bdf8]" />
+                    <ArrowLeft className="w-4 h-4 text-[#d4af37]" />
                     <span>Homepage</span>
                   </button>
-                  <span className="text-white/30">/</span>
-                  <span className="text-[#38bdf8] font-semibold">Verified Properties Repository</span>
+                  <span className="text-white/25">/</span>
+                  <span className="text-[#d4af37] font-semibold">Verified Properties Repository</span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setIsMatcherOpen(true)}
-                    className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#07132b] hover:bg-[#1d4ed8]/40 border border-[#38bdf8]/40 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#090e17] hover:bg-[#162033] border border-[#d4af37]/40 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#38bdf8]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
                     <span>7-Step Matcher</span>
                   </button>
                 </div>
@@ -670,15 +721,18 @@ export default function App() {
             <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
                 <div className="max-w-2xl">
-                  <div className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#38bdf8] mb-2 flex items-center gap-2">
-                    <span>VERIFIED PROPERTY REPOSITORY</span>
-                    <span aria-hidden="true" className="text-white/40">·</span>
-                    <span className="font-data text-xs text-[#93c5fd]">OGBOMOSO & LAGOS</span>
+                  <div className="mb-4">
+                    <OlaLogoMark variant="section" />
                   </div>
-                  <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+                  <div className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#d4af37] mb-2 flex items-center gap-2">
+                    <span>VERIFIED PROPERTY REPOSITORY</span>
+                    <span aria-hidden="true" className="text-white/25">·</span>
+                    <span className="font-data text-xs text-slate-400">OGBOMOSO &amp; LAGOS</span>
+                  </div>
+                  <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight">
                     Current Verified Portfolio
                   </h1>
-                  <p className="mt-3 text-sm text-[#bfdbfe] leading-relaxed">
+                  <p className="mt-3 text-sm text-slate-300 leading-relaxed font-light">
                     Every listing is backed by actual survey beacon coordinates, physical ground walkthrough records, civil construction durability, and verifiable root-of-title documentation.
                   </p>
                 </div>
@@ -686,14 +740,14 @@ export default function App() {
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => handleBookViewing(null)}
-                    className="px-4 py-2 text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-xl transition-colors cursor-pointer shadow-md shadow-[#2563eb]/25"
+                    className="px-5 py-2.5 text-xs font-semibold text-[#090e17] bg-[#d4af37] hover:bg-[#e5c158] rounded-xl transition-colors cursor-pointer shadow-lg shadow-[#d4af37]/15"
                   >
                     Schedule Field Inspection
                   </button>
                 </div>
               </div>
 
-              {/* Interactive Search & Filter Controls in Royal Blue */}
+              {/* Interactive Search & Filter Controls */}
               <SearchFilterBar
                 selectedPurpose={selectedPurpose}
                 onSelectPurpose={setSelectedPurpose}
@@ -710,7 +764,7 @@ export default function App() {
 
               {/* Property Cards Grid */}
               {filteredProperties.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                   {filteredProperties.map((property) => (
                     <PropertyCard
                       key={property.id}
@@ -723,22 +777,22 @@ export default function App() {
                   ))}
                 </div>
               ) : (
-                <div className="p-12 text-center bg-[#0b1e42] border border-[#1d4ed8]/30 rounded-2xl space-y-4 shadow-xl">
-                  <Building2 className="w-12 h-12 text-[#38bdf8]/60 mx-auto" />
-                  <h3 className="font-display text-xl font-bold text-white">No Properties Match This Exact Filter</h3>
-                  <p className="text-xs text-[#bfdbfe]/80 max-w-md mx-auto">
+                <div className="p-12 text-center bg-[#0e1522] border border-white/10 rounded-2xl space-y-4 shadow-xl">
+                  <Building2 className="w-12 h-12 text-[#d4af37]/60 mx-auto" />
+                  <h3 className="font-display text-xl font-semibold text-white">No Properties Match This Exact Filter</h3>
+                  <p className="text-xs text-slate-300 max-w-md mx-auto font-light">
                     We adhere strictly to real properties and do not invent placeholder records. Adjust your category, purpose, or corridor filters to review other verified holdings.
                   </p>
                   <div className="pt-2 flex justify-center gap-3">
                     <button
                       onClick={handleResetFilters}
-                      className="px-4 py-2 bg-[#07132b] hover:bg-[#1d4ed8]/30 text-xs font-semibold text-white rounded-lg border border-[#1d4ed8]/40"
+                      className="px-4 py-2 bg-[#090e17] hover:bg-[#162033] text-xs font-semibold text-white rounded-lg border border-white/15 cursor-pointer"
                     >
                       Reset Filters
                     </button>
                     <button
                       onClick={() => setIsMatcherOpen(true)}
-                      className="px-4 py-2 bg-[#2563eb] hover:bg-[#1d4ed8] text-xs font-semibold text-white rounded-lg"
+                      className="px-4 py-2 bg-[#d4af37] hover:bg-[#e5c158] text-xs font-semibold text-[#090e17] rounded-lg cursor-pointer"
                     >
                       Request Off-Market Search
                     </button>
@@ -759,26 +813,26 @@ export default function App() {
             VIEW 4: DEDICATED CORRIDORS PAGE (Royal Blue & Light Blue Theme)
            ========================================================================= */}
         {currentPage === 'corridors' && (
-          <div className="min-h-[80vh] bg-[#07132b]">
+          <div className="min-h-[80vh] bg-[#090e17]">
             {/* Dedicated Page Breadcrumb Banner */}
-            <div className="bg-[#0b1e42] border-b border-[#1d4ed8]/30 py-5 px-4 sm:px-6 lg:px-8">
+            <div className="bg-[#0e1522] border-b border-white/10 py-4 px-4 sm:px-6 lg:px-8">
               <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs sm:text-sm text-[#bfdbfe]">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
                   <button
                     onClick={() => navigateTo('home')}
-                    className="hover:text-[#38bdf8] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
+                    className="hover:text-[#e5c158] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
                   >
-                    <ArrowLeft className="w-4 h-4 text-[#38bdf8]" />
+                    <ArrowLeft className="w-4 h-4 text-[#d4af37]" />
                     <span>Homepage</span>
                   </button>
-                  <span className="text-white/30">/</span>
-                  <span className="text-[#38bdf8] font-semibold">Operating Corridors (Ogbomoso & Lagos)</span>
+                  <span className="text-white/25">/</span>
+                  <span className="text-[#d4af37] font-semibold">Operating Corridors (Ogbomoso &amp; Lagos)</span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => navigateTo('properties')}
-                    className="text-xs font-medium text-[#bfdbfe] hover:text-white transition-colors cursor-pointer"
+                    className="text-xs font-medium text-slate-300 hover:text-[#e5c158] transition-colors cursor-pointer"
                   >
                     View Properties in Corridors →
                   </button>
@@ -798,29 +852,29 @@ export default function App() {
         )}
 
         {/* =========================================================================
-            VIEW 6: DEDICATED TESTIMONIALS PAGE (Royal Blue & Light Blue Theme)
+            VIEW 6: DEDICATED TESTIMONIALS PAGE
            ========================================================================= */}
         {currentPage === 'testimonials' && (
-          <div className="min-h-[80vh] bg-[#07132b]">
+          <div className="min-h-[80vh] bg-[#090e17]">
             {/* Dedicated Page Breadcrumb Banner */}
-            <div className="bg-[#0b1e42] border-b border-[#1d4ed8]/30 py-5 px-4 sm:px-6 lg:px-8">
+            <div className="bg-[#0e1522] border-b border-white/10 py-4 px-4 sm:px-6 lg:px-8">
               <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs sm:text-sm text-[#bfdbfe]">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
                   <button
                     onClick={() => navigateTo('home')}
-                    className="hover:text-[#38bdf8] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
+                    className="hover:text-[#e5c158] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
                   >
-                    <ArrowLeft className="w-4 h-4 text-[#38bdf8]" />
+                    <ArrowLeft className="w-4 h-4 text-[#d4af37]" />
                     <span>Homepage</span>
                   </button>
-                  <span className="text-white/30">/</span>
-                  <span className="text-[#38bdf8] font-semibold">Client Testimonials & Live Field Reviews</span>
+                  <span className="text-white/25">/</span>
+                  <span className="text-[#d4af37] font-semibold">Client Testimonials &amp; Live Field Reviews</span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => handleBookViewing(null)}
-                    className="text-xs font-medium text-[#bfdbfe] hover:text-white transition-colors cursor-pointer"
+                    className="text-xs font-medium text-slate-300 hover:text-[#e5c158] transition-colors cursor-pointer"
                   >
                     Schedule an Inspection →
                   </button>
@@ -834,23 +888,23 @@ export default function App() {
         )}
 
         {/* =========================================================================
-            VIEW 7: DEDICATED CONSTRUCTIONS PAGE (Ongoing Constructions & Finished Properties)
+            VIEW 7: DEDICATED CONSTRUCTIONS PAGE
            ========================================================================= */}
         {currentPage === 'constructions' && (
-          <div className="min-h-[80vh] bg-[#07132b]">
+          <div className="min-h-[80vh] bg-[#090e17]">
             {/* Dedicated Page Breadcrumb Banner */}
-            <div className="bg-[#0b1e42] border-b border-[#1d4ed8]/30 py-5 px-4 sm:px-6 lg:px-8">
+            <div className="bg-[#0e1522] border-b border-white/10 py-4 px-4 sm:px-6 lg:px-8">
               <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs sm:text-sm text-[#bfdbfe]">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
                   <button
                     onClick={() => navigateTo('home')}
-                    className="hover:text-[#38bdf8] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
+                    className="hover:text-[#e5c158] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
                   >
-                    <ArrowLeft className="w-4 h-4 text-[#38bdf8]" />
+                    <ArrowLeft className="w-4 h-4 text-[#d4af37]" />
                     <span>Homepage</span>
                   </button>
-                  <span className="text-white/30">/</span>
-                  <span className="text-[#38bdf8] font-semibold">
+                  <span className="text-white/25">/</span>
+                  <span className="text-[#d4af37] font-semibold">
                     Constructions &amp; Finished Properties Portfolio
                   </span>
                 </div>
@@ -860,7 +914,7 @@ export default function App() {
                     href="https://wa.me/2348033848107?text=Hello%20Engineer%20Samuel%20Aleji,%20I%20am%20inquiring%20about%20Ola%20Continental%20Constructions%20and%20Finished%20Properties"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-medium text-[#4ade80] hover:underline flex items-center gap-1"
+                    className="text-xs font-medium text-[#34d399] hover:underline flex items-center gap-1"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     <span>WhatsApp Engr. Samuel Aleji</span>
@@ -882,29 +936,29 @@ export default function App() {
         )}
 
         {/* =========================================================================
-            VIEW 8: DEDICATED REAL ESTATE & CONSTRUCTION BLOGS PAGE (Royal Blue Theme)
+            VIEW 8: DEDICATED REAL ESTATE & CONSTRUCTION BLOGS PAGE
            ========================================================================= */}
         {currentPage === 'blogs' && (
-          <div className="min-h-[80vh] bg-[#07132b]">
+          <div className="min-h-[80vh] bg-[#090e17]">
             {/* Dedicated Page Breadcrumb Banner */}
-            <div className="bg-[#0b1e42] border-b border-[#1d4ed8]/30 py-5 px-4 sm:px-6 lg:px-8">
+            <div className="bg-[#0e1522] border-b border-white/10 py-4 px-4 sm:px-6 lg:px-8">
               <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs sm:text-sm text-[#bfdbfe]">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
                   <button
                     onClick={() => navigateTo('home')}
-                    className="hover:text-[#38bdf8] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
+                    className="hover:text-[#e5c158] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
                   >
-                    <ArrowLeft className="w-4 h-4 text-[#38bdf8]" />
+                    <ArrowLeft className="w-4 h-4 text-[#d4af37]" />
                     <span>Homepage</span>
                   </button>
-                  <span className="text-white/30">/</span>
-                  <span className="text-[#38bdf8] font-semibold">Real Estate & Civil Engineering Blogs</span>
+                  <span className="text-white/25">/</span>
+                  <span className="text-[#d4af37] font-semibold">Real Estate &amp; Civil Engineering Blogs</span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => navigateTo('properties')}
-                    className="text-xs font-medium text-[#bfdbfe] hover:text-white transition-colors cursor-pointer"
+                    className="text-xs font-medium text-slate-300 hover:text-[#e5c158] transition-colors cursor-pointer"
                   >
                     Browse Properties →
                   </button>
@@ -924,19 +978,19 @@ export default function App() {
             VIEW 9: CUSTOMER LOGIN / SIGN UP SECTION
            ========================================================================= */}
         {currentPage === 'customer-login' && (
-          <div className="min-h-[80vh] bg-[#07132b]">
-            <div className="bg-[#0b1e42] border-b border-[#1d4ed8]/30 py-5 px-4 sm:px-6 lg:px-8">
+          <div className="min-h-[80vh] bg-[#090e17]">
+            <div className="bg-[#0e1522] border-b border-white/10 py-4 px-4 sm:px-6 lg:px-8">
               <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs sm:text-sm text-[#bfdbfe]">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
                   <button
                     onClick={() => navigateTo('home')}
-                    className="hover:text-[#38bdf8] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
+                    className="hover:text-[#e5c158] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
                   >
-                    <ArrowLeft className="w-4 h-4 text-[#38bdf8]" />
+                    <ArrowLeft className="w-4 h-4 text-[#d4af37]" />
                     <span>Homepage</span>
                   </button>
-                  <span className="text-white/30">/</span>
-                  <span className="text-[#F5C451] font-semibold">Customer Sign Up &amp; Ask Ola AI Access</span>
+                  <span className="text-white/25">/</span>
+                  <span className="text-[#e5c158] font-semibold">Customer Sign Up &amp; Ask Ola AI Access</span>
                 </div>
               </div>
             </div>
@@ -955,19 +1009,19 @@ export default function App() {
             VIEW 10: OWNER ADMIN LOGIN SECTION & REGISTERED CUSTOMERS DIRECTORY
            ========================================================================= */}
         {currentPage === 'admin-login' && (
-          <div className="min-h-[80vh] bg-[#07132b]">
-            <div className="bg-[#0b1e42] border-b border-[#1d4ed8]/30 py-5 px-4 sm:px-6 lg:px-8">
+          <div className="min-h-[80vh] bg-[#090e17]">
+            <div className="bg-[#0e1522] border-b border-white/10 py-4 px-4 sm:px-6 lg:px-8">
               <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs sm:text-sm text-[#bfdbfe]">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
                   <button
                     onClick={() => navigateTo('home')}
-                    className="hover:text-[#38bdf8] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
+                    className="hover:text-[#e5c158] transition-colors flex items-center gap-1.5 cursor-pointer font-semibold text-white"
                   >
-                    <ArrowLeft className="w-4 h-4 text-[#38bdf8]" />
+                    <ArrowLeft className="w-4 h-4 text-[#d4af37]" />
                     <span>Homepage</span>
                   </button>
-                  <span className="text-white/30">/</span>
-                  <span className="text-[#38bdf8] font-semibold">Real Estate Owner Admin Login &amp; Customer Records</span>
+                  <span className="text-white/25">/</span>
+                  <span className="text-[#d4af37] font-semibold">Real Estate Owner Admin Login &amp; Customer Records</span>
                 </div>
               </div>
             </div>
@@ -979,16 +1033,16 @@ export default function App() {
 
       {/* Side-by-Side Property Comparison Floating Dock */}
       {comparedProperties.length > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 bg-[#0b1e42]/95 border border-[#38bdf8]/50 shadow-2xl rounded-2xl px-5 py-3.5 flex items-center gap-4 text-white backdrop-blur-md">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 bg-[#0e1522]/95 border border-[#d4af37]/40 shadow-2xl rounded-2xl px-5 py-3.5 flex items-center gap-4 text-white backdrop-blur-md">
           <div className="flex items-center gap-2 text-xs font-semibold">
-            <Scale className="w-4 h-4 text-[#38bdf8]" />
+            <Scale className="w-4 h-4 text-[#d4af37]" />
             <span>Comparing {comparedProperties.length} of 3 properties</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsCompareModalOpen(true)}
-              className="px-3.5 py-1.5 text-xs font-semibold bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 text-xs font-semibold bg-[#d4af37] hover:bg-[#e5c158] text-[#090e17] rounded-lg transition-colors cursor-pointer"
             >
               Compare Side-by-Side
             </button>
@@ -1078,10 +1132,10 @@ export default function App() {
       <div className="fixed bottom-6 right-6 z-30">
         <button
           onClick={() => setIsChatOpen(true)}
-          className="group flex items-center gap-2.5 px-4 py-3 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-105 border border-[#38bdf8]/40 cursor-pointer"
+          className="group flex items-center gap-2.5 px-4 py-3 bg-[#0e1522]/95 hover:bg-[#d4af37] text-[#e5c158] hover:text-[#090e17] rounded-full shadow-2xl transition-all duration-300 hover:scale-105 border border-[#d4af37]/50 backdrop-blur-md cursor-pointer"
           aria-label="Open Ola AI Concierge"
         >
-          <Sparkles className="w-5 h-5 text-white group-hover:rotate-12 transition-transform" />
+          <Sparkles className="w-4 h-4 group-hover:rotate-12 transition-transform" />
           <span className="font-semibold text-xs pr-1">Ask Ola AI</span>
         </button>
       </div>

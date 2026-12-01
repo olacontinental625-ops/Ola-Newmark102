@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { OlaLogoMark } from './OlaLogoMark';
 import {
   HardHat,
   Compass,
@@ -292,6 +293,9 @@ export const BuildingConstructionShowcase: React.FC<BuildingConstructionShowcase
         <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#38bdf8]/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl">
+          <div className="mb-5">
+            <OlaLogoMark variant="section" />
+          </div>
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#1d4ed8]/30 border border-[#38bdf8]/40 text-[#38bdf8] text-xs font-semibold tracking-wider uppercase mb-5">
             <HardHat className="w-4 h-4 text-[#38bdf8]" />
             <span>CIVIL ENGINEERING & INFRASTRUCTURE DIVISION · ESTABLISHED 2006</span>

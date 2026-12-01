@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Property } from '../types';
 import { X, Calendar, CheckCircle2, MessageSquare, Phone, MapPin, Clock } from 'lucide-react';
 import { createFirestoreViewing } from '../lib/firebase';
+import { OlaLogoMark } from './OlaLogoMark';
 
 interface ScheduleViewingModalProps {
   onClose: () => void;
@@ -67,14 +68,17 @@ export const ScheduleViewingModal: React.FC<ScheduleViewingModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/85 backdrop-blur-md overflow-y-auto">
       <div className="relative w-full max-w-lg bg-[#071A2B] border border-[#1E486A] rounded-2xl shadow-2xl overflow-hidden my-auto p-6">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#1E486A]/50">
-          <div>
-            <h3 className="text-base sm:text-lg font-bold font-display text-[#FAF4E8]">
-              Schedule Field or Video Inspection
-            </h3>
-            <p className="text-xs text-[#FAF4E8]/60 mt-0.5">
-              {property ? property.title : 'Comprehensive Ogbomoso & Lagos Corridor Inspection'}
-            </p>
+        <div className="flex items-center justify-between pb-4 border-b border-[#1E486A]/50 gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <OlaLogoMark variant="navbar" />
+            <div className="min-w-0">
+              <h3 className="text-base sm:text-lg font-bold font-display text-[#FAF4E8]">
+                Schedule Field or Video Inspection
+              </h3>
+              <p className="text-xs text-[#FAF4E8]/60 mt-0.5 truncate">
+                {property ? property.title : 'Comprehensive Ogbomoso & Lagos Corridor Inspection'}
+              </p>
+            </div>
           </div>
           <button
             onClick={onClose}

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { InspectionReview } from '../types';
 import { Star, ShieldCheck, CheckCircle2, MessageSquare, Plus, Calendar, User, Sparkles, X, Loader2, HardHat, Building } from 'lucide-react';
 import { listenToReviews, createFirestoreReview } from '../lib/firebase';
+import { OlaLogoMark } from './OlaLogoMark';
 
 export const ReviewsSection: React.FC = () => {
   const [reviews, setReviews] = useState<InspectionReview[]>([]);
@@ -102,6 +103,9 @@ export const ReviewsSection: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
+            <div className="mb-4">
+              <OlaLogoMark variant="section" />
+            </div>
             <div className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#38bdf8] mb-2 flex items-center gap-2">
               <span>LIVE TESTIMONIALS & CLIENT VERIFICATIONS</span>
               <span aria-hidden="true" className="text-white/40">·</span>

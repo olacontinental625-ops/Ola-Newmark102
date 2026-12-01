@@ -55,6 +55,17 @@ export interface FieldVideoItem {
 
 export const FIELD_VIDEOS: FieldVideoItem[] = [
   {
+    id: 'ola-site-to-handover-master-reel',
+    videoUrl: '/assets/aistudio/lv_0_20261124130730_823e19d4.mp4',
+    posterImage: '/assets/aistudio/910713664_1455940486721545_188622865862031933_n_c003821d.jpg',
+    badge: 'FEATURED FIELD & PROPERTY REEL',
+    title: 'Slab Rebar, Industrial Steel Trusses, Luxury Interiors & Corporate HQ',
+    location: 'Ogbomoso Active Sites & Corporate Headquarters',
+    description: 'Comprehensive construction-to-handover reel featuring Engr. Samuel Aleji supervising upper deck rebar mesh, industrial steel roof truss erection, deep foundation trenches, luxury POP ceilings & fitted kitchens, culminating at the Ola Continental Corporate Headquarters.',
+    keySpecs: ['Engr. Samuel Aleji On-Site Inspection', 'Structural Rebar, Steel Trusses & POP Interiors', 'Corporate Headquarters Verification'],
+    durationTag: 'Master Reel',
+  },
+  {
     id: 'international-partners-factory',
     videoUrl: '/assets/aistudio/VID-20261031-WA0101_110611a1.mp4',
     posterImage: '/assets/aistudio/IMG-20261021-WA0016_02ccb3b5.jpg',
@@ -517,7 +528,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 }`}
               >
                 <Video className="w-4 h-4 text-[#38bdf8]" />
-                <span>Live Site Videos (9)</span>
+                <span>Live Site Videos ({FIELD_VIDEOS.length})</span>
               </button>
               <button
                 onClick={() => setArchiveMode('photos')}
@@ -547,13 +558,26 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                       ref={videoRef}
                       src={currentVideo.videoUrl}
                       poster={currentVideo.posterImage}
+                      preload="auto"
                       autoPlay
                       muted={isVideoMuted}
                       playsInline
+                      onCanPlay={(e) => {
+                        const vid = e.currentTarget;
+                        vid.defaultMuted = true;
+                        vid.muted = isVideoMuted;
+                        if (isVideoAutoPlaying && isVideoPlaying && vid.paused) {
+                          vid.play().catch(() => setIsVideoPlaying(false));
+                        }
+                      }}
                       onEnded={handleVideoEnded}
                       onPlay={() => setIsVideoPlaying(true)}
                       onPause={() => setIsVideoPlaying(false)}
-                      className="w-full h-full object-cover"
+                      className={`w-full h-full ${
+                        currentVideo.id === 'ola-site-to-handover-master-reel'
+                          ? 'object-contain bg-black'
+                          : 'object-cover'
+                      }`}
                     />
 
                     {/* Gradient Overlay for Text Readability */}
@@ -708,14 +732,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#38bdf8] flex items-center gap-2">
                     <Video className="w-3.5 h-3.5" />
-                    <span>Select Any of the 9 Field Videos to Watch</span>
+                    <span>Select Any of the {FIELD_VIDEOS.length} Field Videos to Watch</span>
                   </span>
                   <span className="text-xs text-[#93c5fd]">
                     Click to switch broadcast
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2.5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                   {FIELD_VIDEOS.map((vid, vIdx) => (
                     <button
                       key={vid.id}
@@ -743,7 +767,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                           )}
                         </div>
                         <span className="absolute bottom-1 right-1 px-1 text-[9px] font-data bg-black/80 text-[#93c5fd] rounded">
-                          0{vIdx + 1}
+                          {String(vIdx + 1).padStart(2, '0')}
                         </span>
                       </div>
                       <div className="px-1 pb-1">

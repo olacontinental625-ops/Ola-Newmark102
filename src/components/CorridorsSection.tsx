@@ -1,6 +1,7 @@
 import React from 'react';
 import { CORRIDORS_LIST } from '../data/properties';
 import { Corridor } from '../types';
+import { OlaLogoMark } from './OlaLogoMark';
 import { MapPin, Zap, Droplets, Compass, ArrowRight, Building, HardHat } from 'lucide-react';
 
 interface CorridorsSectionProps {
@@ -47,6 +48,9 @@ export const CorridorsSection: React.FC<CorridorsSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
+            <div className="mb-4">
+              <OlaLogoMark variant="section" />
+            </div>
             <div className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#38bdf8] mb-2 flex items-center gap-2">
               <span>GEOGRAPHIC REACH &amp; CORRIDORS</span>
               <span aria-hidden="true" className="text-white/40">·</span>
