@@ -1,52 +1,51 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { VideoHero } from './components/VideoHero';
-import { SearchFilterBar } from './components/SearchFilterBar';
 import { PropertyCard } from './components/PropertyCard';
-import { PropertyDetailModal } from './components/PropertyDetailModal';
-import { PropertyMatcherModal } from './components/PropertyMatcherModal';
-import { PropertyCompareModal } from './components/PropertyCompareModal';
-import { CorridorsSection } from './components/CorridorsSection';
-import { ReviewsSection } from './components/ReviewsSection';
-import { AboutSection } from './components/AboutSection';
-import { ConstructionsSection } from './components/ConstructionsSection';
+import { EngineeringDeliverySection } from './components/EngineeringDeliverySection';
 import { BlogsSection } from './components/BlogsSection';
 import { OlaLogoMark } from './components/OlaLogoMark';
-import { BuildingConstructionShowcase } from './components/BuildingConstructionShowcase';
-import { BuyerEducationModal } from './components/BuyerEducationModal';
-import { DocumentVaultModal } from './components/DocumentVaultModal';
-import { ScheduleViewingModal } from './components/ScheduleViewingModal';
-import { AiAssistantDrawer } from './components/AiAssistantDrawer';
-import { AdminDashboardModal } from './components/AdminDashboardModal';
-import { CustomerAuthSection } from './components/CustomerAuthSection';
-import { AdminSection } from './components/AdminSection';
 import { Footer } from './components/Footer';
 import { PROPERTIES } from './data/properties';
 import { listenToProperties } from './lib/firebase';
 import { Property, PropertyPurpose, PropertyType, Corridor, PageType, ContactInquiry, CustomerProfile } from './types';
 import {
-  Layers,
   Sparkles,
-  MessageCircle,
   Scale,
   Building2,
   Phone,
   ArrowRight,
   ArrowLeft,
-  ShieldCheck,
   MapPin,
   Award,
-  CheckCircle2,
-  FileCheck2,
-  Compass,
-  Star,
   UserCheck,
   HardHat,
-  Mail,
-  Home,
-  CheckSquare,
-  BookOpen
+  BookOpen,
 } from 'lucide-react';
+
+// Lazy-load secondary pages & modals so initial homepage load is instantaneous
+const SearchFilterBar = lazy(() => import('./components/SearchFilterBar').then((m) => ({ default: m.SearchFilterBar })));
+const PropertyDetailModal = lazy(() => import('./components/PropertyDetailModal').then((m) => ({ default: m.PropertyDetailModal })));
+const PropertyMatcherModal = lazy(() => import('./components/PropertyMatcherModal').then((m) => ({ default: m.PropertyMatcherModal })));
+const PropertyCompareModal = lazy(() => import('./components/PropertyCompareModal').then((m) => ({ default: m.PropertyCompareModal })));
+const CorridorsSection = lazy(() => import('./components/CorridorsSection').then((m) => ({ default: m.CorridorsSection })));
+const ReviewsSection = lazy(() => import('./components/ReviewsSection').then((m) => ({ default: m.ReviewsSection })));
+const AboutSection = lazy(() => import('./components/AboutSection').then((m) => ({ default: m.AboutSection })));
+const ConstructionsSection = lazy(() => import('./components/ConstructionsSection').then((m) => ({ default: m.ConstructionsSection })));
+const BuildingConstructionShowcase = lazy(() => import('./components/BuildingConstructionShowcase').then((m) => ({ default: m.BuildingConstructionShowcase })));
+const BuyerEducationModal = lazy(() => import('./components/BuyerEducationModal').then((m) => ({ default: m.BuyerEducationModal })));
+const DocumentVaultModal = lazy(() => import('./components/DocumentVaultModal').then((m) => ({ default: m.DocumentVaultModal })));
+const ScheduleViewingModal = lazy(() => import('./components/ScheduleViewingModal').then((m) => ({ default: m.ScheduleViewingModal })));
+const AiAssistantDrawer = lazy(() => import('./components/AiAssistantDrawer').then((m) => ({ default: m.AiAssistantDrawer })));
+const AdminDashboardModal = lazy(() => import('./components/AdminDashboardModal').then((m) => ({ default: m.AdminDashboardModal })));
+const CustomerAuthSection = lazy(() => import('./components/CustomerAuthSection').then((m) => ({ default: m.CustomerAuthSection })));
+const AdminSection = lazy(() => import('./components/AdminSection').then((m) => ({ default: m.AdminSection })));
+
+const PageLoader = () => (
+  <div className="min-h-[60vh] flex items-center justify-center bg-[#090e17] text-slate-300 text-xs tracking-widest uppercase">
+    Loading section...
+  </div>
+);
 
 export default function App() {
   // Page Routing State ('home' | 'about' | 'properties' | 'corridors' | 'testimonials' | 'constructions' | 'blogs' | 'customer-login' | 'admin-login')
@@ -156,6 +155,7 @@ export default function App() {
   const [selectedCorridor, setSelectedCorridor] = useState<Corridor>('All Corridors');
   const [maxBudget, setMaxBudget] = useState<number>(80000000);
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [homePurposeFilter, setHomePurposeFilter] = useState<PropertyPurpose>('All');
 
   // Modals & Drawers States
   const [selectedPropertyForDetail, setSelectedPropertyForDetail] = useState<Property | null>(null);
@@ -243,6 +243,47 @@ export default function App() {
     setSearchQuery('');
   };
 
+  const handleHeroQuickSearch = (purpose: PropertyPurpose, query: string) => {
+    setSelectedPurpose(purpose);
+    setSelectedType('All');
+    setSelectedCorridor('All Corridors');
+    setSearchQuery(query);
+    navigateTo('properties');
+  };
+
+  const handleHeroCorridorShortcut = (corridorKeyword: string) => {
+    const matchedCorridor = (
+      [
+        'Behind LAUTECH Teaching Hospital',
+        'Under G',
+        'Adenike',
+        'Mushin Commercial Corridor',
+        'Aroje',
+        'Takie',
+        'Odo-Oba',
+      ] as Corridor[]
+    ).find((c) => c.toLowerCase().includes(corridorKeyword.toLowerCase()));
+
+    setSelectedPurpose('All');
+    setSelectedType('All');
+    if (matchedCorridor) {
+      setSelectedCorridor(matchedCorridor);
+      setSearchQuery('');
+    } else {
+      setSelectedCorridor('All Corridors');
+      setSearchQuery(corridorKeyword);
+    }
+    navigateTo('properties');
+  };
+
+  const homeFeaturedProperties = useMemo(() => {
+    const pool =
+      homePurposeFilter === 'All'
+        ? allProperties
+        : allProperties.filter((p) => p.purpose === homePurposeFilter);
+    return pool.slice(0, 3);
+  }, [allProperties, homePurposeFilter]);
+
   const isHome = currentPage === 'home';
 
   return (
@@ -274,6 +315,8 @@ export default function App() {
               <img
                 src="/assets/aistudio/file_00000000dd1481f4b6f48f8b6a40b7da_b23c6bf0.png"
                 alt=""
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-[#090e17]/70 via-[#090e17]/80 to-[#090e17]/95" />
@@ -286,12 +329,125 @@ export default function App() {
                 onOpenConstructions={() => navigateTo('constructions')}
                 onOpenChat={() => setIsChatOpen(true)}
                 onOpenViewing={() => handleBookViewing(null)}
+                onQuickSearch={handleHeroQuickSearch}
+                onSelectCorridorShortcut={handleHeroCorridorShortcut}
               />
 
-              {/* Signature Properties Showcase — Immediate Luxury Brokerage Presence */}
+              {/* Zillow-Style 3-Pathway Quick Start — Instant Comprehension on Entry */}
+              <section className="pt-14 pb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                  <div>
+                    <div className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#d4af37]">
+                      HOW CAN WE SERVE YOU TODAY?
+                    </div>
+                    <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white mt-1">
+                      Three Clear Ways to Work With Ola Continental
+                    </h2>
+                  </div>
+                  <button
+                    onClick={() => setIsEducationOpen(true)}
+                    className="text-xs font-semibold text-[#e5c158] hover:underline inline-flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
+                  >
+                    <span>New to buying land in Nigeria? Read Buyer Guide</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {/* Pathway 1: Buy */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedPurpose('Buy');
+                      setSelectedType('All');
+                      setSelectedCorridor('All Corridors');
+                      setSearchQuery('');
+                      navigateTo('properties');
+                    }}
+                    className="text-left group bg-[#0e1522]/90 hover:bg-[#131d2f] border border-white/10 hover:border-[#d4af37]/60 rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between cursor-pointer"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="font-data text-xs font-semibold text-[#d4af37]">01 · ACQUIRE</span>
+                        <span className="font-data text-[11px] text-slate-400">
+                          {allProperties.filter((p) => p.purpose === 'Buy').length} Listed
+                        </span>
+                      </div>
+                      <h3 className="font-display text-2xl font-semibold text-white group-hover:text-[#e5c158] transition-colors">
+                        Buy Homes &amp; Verified Land
+                      </h3>
+                      <p className="mt-2 text-xs text-slate-300 leading-relaxed font-light">
+                        Finished duplexes, modern bungalows, and ministry-charted land with GPS beacon coordinates and clean lineage.
+                      </p>
+                    </div>
+                    <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37]">
+                      <span>Browse For Sale</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </button>
+
+                  {/* Pathway 2: Rent */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedPurpose('Rent');
+                      setSelectedType('All');
+                      setSelectedCorridor('All Corridors');
+                      setSearchQuery('');
+                      navigateTo('properties');
+                    }}
+                    className="text-left group bg-[#0e1522]/90 hover:bg-[#131d2f] border border-white/10 hover:border-[#d4af37]/60 rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between cursor-pointer"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="font-data text-xs font-semibold text-[#d4af37]">02 · LEASE &amp; RENT</span>
+                        <span className="font-data text-[11px] text-slate-400">
+                          {allProperties.filter((p) => p.purpose === 'Rent' || p.purpose === 'Lease').length} Available
+                        </span>
+                      </div>
+                      <h3 className="font-display text-2xl font-semibold text-white group-hover:text-[#e5c158] transition-colors">
+                        Rent Hostels &amp; Residences
+                      </h3>
+                      <p className="mt-2 text-xs text-slate-300 leading-relaxed font-light">
+                        Vetted LAUTECH student hostels (Under G, Adenike), executive flats, and commercial retail spaces in Lagos &amp; Ogbomoso.
+                      </p>
+                    </div>
+                    <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37]">
+                      <span>Find Rentals</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </button>
+
+                  {/* Pathway 3: Build */}
+                  <button
+                    type="button"
+                    onClick={() => navigateTo('constructions')}
+                    className="text-left group bg-[#0e1522]/90 hover:bg-[#131d2f] border border-white/10 hover:border-[#d4af37]/60 rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between cursor-pointer"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="font-data text-xs font-semibold text-[#34d399]">03 · ENGINEER &amp; BUILD</span>
+                        <span className="font-data text-[11px] text-slate-400">BS 8110 Standard</span>
+                      </div>
+                      <h3 className="font-display text-2xl font-semibold text-white group-hover:text-[#e5c158] transition-colors">
+                        Build With Engineer Aleji
+                      </h3>
+                      <p className="mt-2 text-xs text-slate-300 leading-relaxed font-light">
+                        Custom residential builds, hostels, and industrial weighbridges with transparent weekly photo/4K progress updates.
+                      </p>
+                    </div>
+                    <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37]">
+                      <span>Inspect Active Sites</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </button>
+                </div>
+              </section>
+
+              {/* Signature Properties Showcase — Interactive Zillow-Style Instant Preview */}
               {allProperties.length > 0 && (
-                <section className="pt-20 pb-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <section className="pt-14 pb-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
                     <div className="max-w-2xl">
                       <div className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#d4af37] mb-2">
                         CURATED ACQUISITIONS · OGBOMOSO &amp; LAGOS
@@ -305,37 +461,71 @@ export default function App() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 shrink-0">
-                      <button
-                        onClick={() => setIsMatcherOpen(true)}
-                        className="px-4 py-2.5 text-xs font-semibold text-slate-200 hover:text-white bg-[#0e1522]/90 hover:bg-[#162033] border border-white/15 hover:border-[#d4af37]/50 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer"
-                      >
-                        <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
-                        <span>Property Matcher</span>
-                      </button>
+                      {/* Segmented Live Filter Tabs */}
+                      <div className="inline-flex items-center p-1 bg-[#0e1522] border border-white/10 rounded-xl">
+                        {(['All', 'Buy', 'Rent', 'Invest'] as PropertyPurpose[]).map((tab) => (
+                          <button
+                            key={tab}
+                            type="button"
+                            onClick={() => setHomePurposeFilter(tab)}
+                            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+                              homePurposeFilter === tab
+                                ? 'bg-[#d4af37] text-[#090e17]'
+                                : 'text-slate-300 hover:text-white'
+                            }`}
+                          >
+                            {tab === 'All' ? 'All' : tab}
+                          </button>
+                        ))}
+                      </div>
+
                       <button
                         onClick={() => navigateTo('properties')}
-                        className="px-5 py-2.5 text-xs font-semibold text-[#090e17] bg-[#d4af37] hover:bg-[#e5c158] rounded-xl transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-[#d4af37]/15"
+                        className="px-5 py-2.5 text-xs font-semibold text-[#090e17] bg-[#d4af37] hover:bg-[#e5c158] rounded-xl transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-[#d4af37]/15 whitespace-nowrap"
                       >
-                        <span>Explore Full Portfolio ({allProperties.length})</span>
+                        <span>Explore All {allProperties.length} Listings</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                    {allProperties.slice(0, 3).map((property) => (
-                      <PropertyCard
-                        key={property.id}
-                        property={property}
-                        onSelect={(p) => setSelectedPropertyForDetail(p)}
-                        onBookViewing={(p) => handleBookViewing(p)}
-                        isCompared={comparedProperties.some((cp) => cp.id === property.id)}
-                        onToggleCompare={handleToggleCompare}
-                      />
-                    ))}
-                  </div>
+                  {homeFeaturedProperties.length > 0 ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                      {homeFeaturedProperties.map((property) => (
+                        <PropertyCard
+                          key={property.id}
+                          property={property}
+                          onSelect={(p) => setSelectedPropertyForDetail(p)}
+                          onBookViewing={(p) => handleBookViewing(p)}
+                          isCompared={comparedProperties.some((cp) => cp.id === property.id)}
+                          onToggleCompare={handleToggleCompare}
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="p-8 bg-[#0e1522] border border-white/10 rounded-2xl text-center">
+                      <p className="text-xs text-slate-300">
+                        No featured items in this quick category right now. View all {allProperties.length} properties in the full repository.
+                      </p>
+                      <button
+                        onClick={() => navigateTo('properties')}
+                        className="mt-3 px-4 py-2 text-xs font-semibold bg-[#d4af37] text-[#090e17] rounded-lg cursor-pointer"
+                      >
+                        Open Full Portfolio
+                      </button>
+                    </div>
+                  )}
                 </section>
               )}
+
+              {/* Civil Engineering, Turnkey Construction & Governance Section */}
+              <EngineeringDeliverySection
+                onOpenConstructions={() => navigateTo('constructions')}
+                onOpenAbout={() => navigateTo('about')}
+                onOpenViewing={() => handleBookViewing(null)}
+                onOpenVault={() => setIsVaultOpen(true)}
+                onOpenEducation={() => setIsEducationOpen(true)}
+              />
 
               {/* Homepage Department Showcase Portals */}
               <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10 mt-10">
@@ -381,6 +571,7 @@ export default function App() {
                           src="/assets/aistudio/910713664_1455940486721545_188622865862031933_n_c003821d.jpg"
                           alt="Ola Continental Corporate Headquarters Building"
                           loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-black/20" />
@@ -417,6 +608,7 @@ export default function App() {
                           src="/assets/aistudio/Real_Estate_flyer_design_background_a74e8250.jpg"
                           alt="Finished Contemporary Luxury Duplex by Ola Continental"
                           loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-[50%_60%] group-hover:scale-105 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-black/20" />
@@ -453,6 +645,7 @@ export default function App() {
                           src="/assets/aistudio/907264287466848862_5d01df1c.jpg"
                           alt="Modern Executive Residence — Verified Properties Repository"
                           loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-[50%_65%] group-hover:scale-105 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-black/20" />
@@ -489,6 +682,7 @@ export default function App() {
                           src="/assets/aistudio/IMG-20261031-WA0097_f6d3f6dd.jpg"
                           alt="Operating Corridors in Ogbomoso and Lagos"
                           loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-black/20" />
@@ -525,6 +719,7 @@ export default function App() {
                           src="/assets/aistudio/907264287466848862_5d01df1c.jpg"
                           alt="Client Property Consultation & Ask Ola AI Portal"
                           loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-[50%_65%] group-hover:scale-105 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-black/20" />
@@ -561,6 +756,7 @@ export default function App() {
                           src="/assets/aistudio/IMG-20261031-WA0089_fc7755dc.jpg"
                           alt="Real Estate & Civil Engineering Field Journal"
                           loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-black/20" />
@@ -650,6 +846,7 @@ export default function App() {
             Deep biographical chronicle of Engr. Samuel Aleji, building & construction
             division, dual portraits, and animated reel collage.
            ========================================================================= */}
+        <Suspense fallback={<PageLoader />}>
         {currentPage === 'about' && (
           <div className="min-h-[80vh] bg-[#090e17]">
             {/* Dedicated Page Breadcrumb Banner */}
@@ -1029,6 +1226,7 @@ export default function App() {
             <AdminSection onNavigate={navigateTo} />
           </div>
         )}
+        </Suspense>
       </main>
 
       {/* Side-by-Side Property Comparison Floating Dock */}
@@ -1057,76 +1255,78 @@ export default function App() {
         </div>
       )}
 
-      {/* Global Interactive Modals & Drawers */}
-      {selectedPropertyForDetail && (
-        <PropertyDetailModal
-          property={selectedPropertyForDetail}
-          onClose={() => setSelectedPropertyForDetail(null)}
-          onBookViewing={(p) => handleBookViewing(p)}
-          isCompared={comparedProperties.some((cp) => cp.id === selectedPropertyForDetail.id)}
-          onToggleCompare={handleToggleCompare}
-        />
-      )}
+      {/* Global Interactive Modals & Drawers (Lazy-loaded on demand) */}
+      <Suspense fallback={null}>
+        {selectedPropertyForDetail && (
+          <PropertyDetailModal
+            property={selectedPropertyForDetail}
+            onClose={() => setSelectedPropertyForDetail(null)}
+            onBookViewing={(p) => handleBookViewing(p)}
+            isCompared={comparedProperties.some((cp) => cp.id === selectedPropertyForDetail.id)}
+            onToggleCompare={handleToggleCompare}
+          />
+        )}
 
-      {isCompareModalOpen && (
-        <PropertyCompareModal
-          properties={comparedProperties}
-          onClose={() => setIsCompareModalOpen(false)}
-          onRemove={(propertyId: string) => {
-            setComparedProperties((prev) => prev.filter((p) => p.id !== propertyId));
-          }}
-          onSelectProperty={(p) => setSelectedPropertyForDetail(p)}
-          onBookViewing={(p) => handleBookViewing(p)}
-        />
-      )}
+        {isCompareModalOpen && (
+          <PropertyCompareModal
+            properties={comparedProperties}
+            onClose={() => setIsCompareModalOpen(false)}
+            onRemove={(propertyId: string) => {
+              setComparedProperties((prev) => prev.filter((p) => p.id !== propertyId));
+            }}
+            onSelectProperty={(p) => setSelectedPropertyForDetail(p)}
+            onBookViewing={(p) => handleBookViewing(p)}
+          />
+        )}
 
-      {isMatcherOpen && (
-        <PropertyMatcherModal
-          onClose={() => setIsMatcherOpen(false)}
-          onSelectProperty={(p) => setSelectedPropertyForDetail(p)}
-          onBookViewing={(p) => handleBookViewing(p)}
-        />
-      )}
+        {isMatcherOpen && (
+          <PropertyMatcherModal
+            onClose={() => setIsMatcherOpen(false)}
+            onSelectProperty={(p) => setSelectedPropertyForDetail(p)}
+            onBookViewing={(p) => handleBookViewing(p)}
+          />
+        )}
 
-      {isViewingModalOpen && (
-        <ScheduleViewingModal
-          property={targetPropertyForViewing}
-          onClose={() => {
-            setIsViewingModalOpen(false);
-            setTargetPropertyForViewing(null);
-          }}
-        />
-      )}
+        {isViewingModalOpen && (
+          <ScheduleViewingModal
+            property={targetPropertyForViewing}
+            onClose={() => {
+              setIsViewingModalOpen(false);
+              setTargetPropertyForViewing(null);
+            }}
+          />
+        )}
 
-      {isEducationOpen && (
-        <BuyerEducationModal
-          onClose={() => setIsEducationOpen(false)}
-          onOpenViewing={() => handleBookViewing(null)}
-        />
-      )}
+        {isEducationOpen && (
+          <BuyerEducationModal
+            onClose={() => setIsEducationOpen(false)}
+            onOpenViewing={() => handleBookViewing(null)}
+          />
+        )}
 
-      {isVaultOpen && (
-        <DocumentVaultModal
-          onClose={() => setIsVaultOpen(false)}
-          onOpenViewing={() => handleBookViewing(null)}
-        />
-      )}
+        {isVaultOpen && (
+          <DocumentVaultModal
+            onClose={() => setIsVaultOpen(false)}
+            onOpenViewing={() => handleBookViewing(null)}
+          />
+        )}
 
-      {isAdminOpen && (
-        <AdminDashboardModal onClose={() => setIsAdminOpen(false)} />
-      )}
+        {isAdminOpen && (
+          <AdminDashboardModal onClose={() => setIsAdminOpen(false)} />
+        )}
 
-      {/* Ola AI Concierge Drawer */}
-      {isChatOpen && (
-        <AiAssistantDrawer
-          onClose={() => setIsChatOpen(false)}
-          onOpenViewing={() => handleBookViewing(null)}
-          initialInquiry={activeContactInquiry}
-          customerProfile={customerProfile}
-          onCustomerRegistered={(customer) => setCustomerProfile(customer)}
-          onOpenCustomerLoginPage={() => navigateTo('customer-login')}
-        />
-      )}
+        {/* Ola AI Concierge Drawer */}
+        {isChatOpen && (
+          <AiAssistantDrawer
+            onClose={() => setIsChatOpen(false)}
+            onOpenViewing={() => handleBookViewing(null)}
+            initialInquiry={activeContactInquiry}
+            customerProfile={customerProfile}
+            onCustomerRegistered={(customer) => setCustomerProfile(customer)}
+            onOpenCustomerLoginPage={() => navigateTo('customer-login')}
+          />
+        )}
+      </Suspense>
 
       {/* Floating Action Trigger for Ola AI */}
       <div className="fixed bottom-6 right-6 z-30">

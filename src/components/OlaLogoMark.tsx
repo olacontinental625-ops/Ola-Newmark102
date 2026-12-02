@@ -18,11 +18,11 @@ export const OlaLogoMark: React.FC<OlaLogoMarkProps> = ({
   if (variant === 'navbar') {
     return (
       <div className={`inline-flex items-center whitespace-nowrap shrink-0 ${className}`}>
-        <div className="rounded-full bg-white/95 p-0.5 shadow-md ring-1 ring-white/25 overflow-hidden flex items-center">
+        <div className="rounded-full bg-white px-2 sm:px-2.5 py-0.5 sm:py-1 shadow-lg shadow-black/40 ring-2 ring-[#d4af37]/70 overflow-hidden flex items-center transition-transform duration-200 group-hover:scale-[1.02]">
           <img
             src={OFFICIAL_LOGO_SRC}
             alt="Ola Continental Properties & Associates RC: 203356"
-            className="h-10 sm:h-11 w-auto object-contain rounded-full select-none"
+            className="h-10 sm:h-12 md:h-[50px] w-auto object-contain select-none contrast-[1.08] saturate-[1.1]"
           />
         </div>
       </div>
@@ -32,11 +32,11 @@ export const OlaLogoMark: React.FC<OlaLogoMarkProps> = ({
   if (variant === 'hero') {
     return (
       <div className={`inline-flex flex-wrap items-center gap-3.5 ${className}`}>
-        <div className="rounded-full bg-white p-1 shadow-xl shadow-black/40 ring-2 ring-[#dc2626]/70 overflow-hidden inline-flex items-center">
+        <div className="rounded-full bg-white px-3 sm:px-4 py-1.5 shadow-2xl shadow-black/60 ring-2 ring-[#d4af37]/85 overflow-hidden inline-flex items-center">
           <img
             src={OFFICIAL_LOGO_SRC}
             alt="Ola Continental Properties & Associates RC: 203356"
-            className="h-14 sm:h-16 md:h-[70px] w-auto object-contain rounded-full select-none"
+            className="h-16 sm:h-20 md:h-[88px] w-auto object-contain select-none contrast-[1.08] saturate-[1.1]"
           />
         </div>
       </div>
@@ -46,11 +46,11 @@ export const OlaLogoMark: React.FC<OlaLogoMarkProps> = ({
   if (variant === 'footer') {
     return (
       <div className={`inline-flex items-center ${className}`}>
-        <div className="rounded-full bg-white p-1 shadow-lg ring-1 ring-[#38bdf8]/40 overflow-hidden inline-flex items-center">
+        <div className="rounded-full bg-white px-3 py-1 shadow-xl shadow-black/50 ring-2 ring-[#d4af37]/65 overflow-hidden inline-flex items-center">
           <img
             src={OFFICIAL_LOGO_SRC}
             alt="Ola Continental Properties & Associates RC: 203356"
-            className="h-12 sm:h-14 w-auto object-contain rounded-full select-none"
+            className="h-14 sm:h-16 w-auto object-contain select-none contrast-[1.08] saturate-[1.1]"
           />
         </div>
       </div>
@@ -60,11 +60,11 @@ export const OlaLogoMark: React.FC<OlaLogoMarkProps> = ({
   // 'section' lockup
   return (
     <div className={`inline-flex items-center ${className}`}>
-      <div className="rounded-full bg-white p-0.5 shadow-lg shadow-black/30 ring-1 ring-[#38bdf8]/45 overflow-hidden inline-flex items-center">
+      <div className="rounded-full bg-white px-2.5 py-1 shadow-xl shadow-black/45 ring-2 ring-[#d4af37]/65 overflow-hidden inline-flex items-center">
         <img
           src={OFFICIAL_LOGO_SRC}
           alt="Ola Continental Properties & Associates RC: 203356"
-          className="h-11 sm:h-13 w-auto object-contain rounded-full select-none"
+          className="h-12 sm:h-14 md:h-16 w-auto object-contain select-none contrast-[1.08] saturate-[1.1]"
         />
       </div>
     </div>

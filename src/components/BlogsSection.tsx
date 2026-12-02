@@ -317,6 +317,8 @@ export const BlogsSection: React.FC<BlogsSectionProps> = ({
                         <img
                           src={post.coverImage}
                           alt={post.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0e1522] via-transparent to-transparent" />
@@ -482,7 +484,7 @@ export const BlogsSection: React.FC<BlogsSectionProps> = ({
                     {activeArticle.title}
                   </h2>
 
-                  <p className="text-sm sm:text-base text-slate-300 italic border-l-2 border-[#d4af37] pl-4 py-1 font-light">
+                  <p className="text-sm sm:text-base text-slate-300 italic pt-1 pb-2 border-b border-white/10 font-light">
                     {activeArticle.excerpt}
                   </p>
                 </div>

@@ -32,6 +32,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
             alt={property.title}
             referrerPolicy="no-referrer"
             loading="lazy"
+            decoding="async"
             onError={() => setImageError(true)}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />

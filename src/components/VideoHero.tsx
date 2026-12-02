@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { OlaLogoMark } from './OlaLogoMark';
+import { PropertyPurpose } from '../types';
 import {
   Volume2,
   VolumeX,
@@ -12,6 +13,7 @@ import {
   Building2,
   Phone,
   Film,
+  Search,
 } from 'lucide-react';
 
 interface VideoHeroProps {
@@ -19,23 +21,47 @@ interface VideoHeroProps {
   onOpenConstructions: () => void;
   onOpenChat: () => void;
   onOpenViewing: () => void;
+  onQuickSearch: (purpose: PropertyPurpose, query: string) => void;
+  onSelectCorridorShortcut: (corridorQuery: string) => void;
 }
 
 const DEFAULT_HERO_VIDEO_URL = '/assets/aistudio/lv_0_20261124130730_823e19d4.mp4';
 const DEFAULT_HERO_POSTER = '/assets/aistudio/910713664_1455940486721545_188622865862031933_n_c003821d.jpg';
+
+const ROTATING_HEADLINES = [
+  'Verified Homes & Luxury Duplexes.',
+  'Survey-Charted Land & Estates.',
+  'Turnkey Civil Construction.',
+  'High-Yield Student Hostels.',
+  'Commercial & Agro-Industrial Assets.',
+];
+
+type HeroIntent = 'Buy' | 'Rent' | 'Invest' | 'Build';
 
 export const VideoHero: React.FC<VideoHeroProps> = ({
   onExploreProperties,
   onOpenConstructions,
   onOpenChat,
   onOpenViewing,
+  onQuickSearch,
+  onSelectCorridorShortcut,
 }) => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [showFullVideoModal, setShowFullVideoModal] = useState(false);
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+  const [searchIntent, setSearchIntent] = useState<HeroIntent>('Buy');
+  const [heroSearchQuery, setHeroSearchQuery] = useState('');
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const modalVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setHeadlineIndex((prev) => (prev + 1) % ROTATING_HEADLINES.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const vid = videoRef.current;
@@ -77,78 +103,179 @@ export const VideoHero: React.FC<VideoHeroProps> = ({
     }
   };
 
+  const handleHeroSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchIntent === 'Build') {
+      onOpenConstructions();
+      return;
+    }
+    onQuickSearch(searchIntent, heroSearchQuery.trim());
+  };
+
   return (
     <section className="relative bg-transparent overflow-hidden border-b border-white/10">
       {/* Split 2-Column Executive Hero */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          {/* LEFT-HAND SIDE: Executive Editorial Copy */}
-          <div className="lg:col-span-6 order-1 flex flex-col">
-            <div className="flex-1 bg-[#0b111c]/82 backdrop-blur-xl border border-white/12 rounded-2xl p-7 sm:p-10 shadow-2xl flex flex-col justify-between">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* LEFT-HAND SIDE: Zillow-Clarity Search + Changing Headline + Value Proof */}
+          <div className="lg:col-span-7 order-1 flex flex-col">
+            <div className="flex-1 bg-[#0b111c]/88 backdrop-blur-xl border border-white/12 rounded-2xl p-6 sm:p-9 shadow-2xl flex flex-col justify-between">
               <div>
-                {/* Official Company Crest */}
-                <div className="mb-6">
+                {/* Official Company Crest — Highly Prominent */}
+                <div className="mb-5">
                   <OlaLogoMark variant="hero" />
                 </div>
 
-                {/* Unboxed Editorial Metadata */}
-                <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium tracking-[0.14em] uppercase text-[#d4af37] mb-4">
+                {/* Unboxed Editorial Credentials */}
+                <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium tracking-[0.14em] uppercase text-[#d4af37] mb-3.5">
                   <span>Established 2006</span>
                   <span aria-hidden="true" className="text-slate-500">·</span>
                   <span className="font-data text-slate-300">RC: 203356</span>
                   <span aria-hidden="true" className="text-slate-500">·</span>
-                  <span className="font-data text-slate-400">CAC BN: 3189204</span>
+                  <span className="font-data text-slate-400">Ogbomoso &amp; Lagos</span>
                 </div>
 
-                {/* Display Headline */}
-                <h1 className="font-display text-4xl sm:text-5xl xl:text-[3.5rem] font-semibold tracking-tight text-white leading-[1.06] text-balance">
-                  Distinguished Homes,{' '}
-                  <span className="text-[#e5c158] italic font-normal">Verified Land</span>{' '}
-                  &amp; Civil Engineering.
+                {/* Display Headline with Smooth Changing Text Animation (Zero Layout Shift) */}
+                <h1 className="font-display text-3xl sm:text-5xl xl:text-[3.25rem] font-semibold tracking-tight text-white leading-[1.08] text-balance">
+                  <span className="block">Your Direct Gateway to</span>
+                  <span className="grid items-start mt-1 min-h-[2.2em] sm:min-h-[1.25em]">
+                    {ROTATING_HEADLINES.map((phrase, idx) => {
+                      const isActive = idx === headlineIndex;
+                      return (
+                        <span
+                          key={phrase}
+                          aria-hidden={!isActive}
+                          className={`col-start-1 row-start-1 text-[#e5c158] italic font-normal transition-all duration-500 ease-out ${
+                            isActive
+                              ? 'opacity-100 translate-y-0'
+                              : 'opacity-0 translate-y-2 pointer-events-none select-none'
+                          }`}
+                        >
+                          {phrase}
+                        </span>
+                      );
+                    })}
+                  </span>
                 </h1>
 
-                {/* Editorial Value Statement */}
-                <p className="mt-5 text-sm sm:text-base text-slate-300 max-w-xl font-normal leading-relaxed">
-                  Under the principal supervision of Engineer Samuel Aleji, Ola Continental delivers survey-charted estates, turnkey luxury duplexes, student hostels, and commercial holdings across Ogbomoso and Lagos.
+                {/* Clear Immediate Explanation */}
+                <p className="mt-4 text-sm sm:text-[15px] text-slate-300 max-w-2xl font-normal leading-relaxed">
+                  Buy survey-charted land, rent vetted student hostels &amp; residences, or build custom homes from foundation to key handover—every asset verified by <span className="text-white font-medium">Engineer Samuel Aleji</span>.
                 </p>
 
+                {/* Zillow-Inspired Instant Search & Intent Module */}
+                <form
+                  onSubmit={handleHeroSearchSubmit}
+                  className="mt-6 bg-[#070b13]/95 border border-white/15 rounded-2xl p-3 sm:p-4 shadow-xl"
+                >
+                  {/* Segmented Intent Switcher */}
+                  <div className="flex flex-wrap items-center gap-1.5 pb-3 mb-3 border-b border-white/10">
+                    {(['Buy', 'Rent', 'Invest', 'Build'] as HeroIntent[]).map((tab) => {
+                      const active = searchIntent === tab;
+                      return (
+                        <button
+                          key={tab}
+                          type="button"
+                          onClick={() => setSearchIntent(tab)}
+                          className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+                            active
+                              ? 'bg-[#d4af37] text-[#090e17]'
+                              : 'text-slate-300 hover:text-white hover:bg-white/5'
+                          }`}
+                        >
+                          {tab === 'Buy'
+                            ? 'Buy Homes & Land'
+                            : tab === 'Rent'
+                            ? 'Rent Hostels & Suites'
+                            : tab === 'Invest'
+                            ? 'Commercial & Farms'
+                            : 'Build With Us'}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Unified Search Bar */}
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                    <div className="relative flex-1">
+                      <Search className="w-4 h-4 text-[#d4af37] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="text"
+                        value={heroSearchQuery}
+                        onChange={(e) => setHeroSearchQuery(e.target.value)}
+                        placeholder={
+                          searchIntent === 'Build'
+                            ? 'Explore ongoing sites, duplexes & civil works...'
+                            : 'Search Under-G, LAUTECH, Adenike, Lagos, Duplex, Land...'
+                        }
+                        aria-label="Search properties or locations"
+                        className="w-full pl-10 pr-4 py-3 text-xs sm:text-sm text-white bg-[#0e1522] border border-white/15 rounded-xl focus:outline-none focus:border-[#d4af37] transition-colors placeholder:text-slate-400"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      className="px-6 py-3 text-xs sm:text-sm font-semibold text-[#090e17] bg-[#d4af37] hover:bg-[#e5c158] rounded-xl transition-colors inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-lg shadow-[#d4af37]/15"
+                    >
+                      <span>{searchIntent === 'Build' ? 'View Constructions' : 'Find Properties'}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {/* Quick Corridor Shortcuts */}
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-slate-400">
+                    <span className="text-slate-500 font-medium">Popular corridors:</span>
+                    {['Behind LAUTECH', 'Under G', 'Adenike', 'Mushin Commercial', 'Aroje'].map((loc, idx) => (
+                      <React.Fragment key={loc}>
+                        {idx > 0 && <span aria-hidden="true" className="text-white/20">·</span>}
+                        <button
+                          type="button"
+                          onClick={() => onSelectCorridorShortcut(loc)}
+                          className="text-slate-300 hover:text-[#e5c158] transition-colors cursor-pointer underline-offset-4 hover:underline"
+                        >
+                          {loc}
+                        </button>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </form>
+
                 {/* Motto & Quantitative Proof Row */}
-                <div className="mt-7 pt-6 border-t border-white/10 grid grid-cols-3 gap-4">
+                <div className="mt-6 pt-5 border-t border-white/10 grid grid-cols-3 gap-4">
                   <div>
-                    <div className="font-data text-xl sm:text-2xl font-semibold text-white">19+ Yrs</div>
+                    <div className="font-data text-lg sm:text-2xl font-semibold text-white">19+ Yrs</div>
                     <div className="text-[11px] text-slate-400 mt-0.5">Active Practice</div>
                   </div>
                   <div>
-                    <div className="font-data text-xl sm:text-2xl font-semibold text-[#e5c158]">1,400+</div>
+                    <div className="font-data text-lg sm:text-2xl font-semibold text-[#e5c158]">1,400+</div>
                     <div className="text-[11px] text-slate-400 mt-0.5">Assets Delivered</div>
                   </div>
                   <div>
-                    <div className="font-data text-xl sm:text-2xl font-semibold text-white">100%</div>
+                    <div className="font-data text-lg sm:text-2xl font-semibold text-white">100%</div>
                     <div className="text-[11px] text-slate-400 mt-0.5">Survey Charted</div>
                   </div>
                 </div>
               </div>
 
-              {/* Action Hierarchy: 1 Primary CTA + 2 Refined Secondary Actions */}
-              <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
+              {/* Action Hierarchy */}
+              <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-3">
                 <button
                   onClick={onExploreProperties}
-                  className="px-6 py-3 text-xs sm:text-sm font-semibold tracking-wide text-[#090e17] bg-[#d4af37] hover:bg-[#e5c158] rounded-xl transition-colors shadow-lg shadow-black/30 inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 group"
+                  className="px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-white/8 hover:bg-white/15 border border-white/15 rounded-xl transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <span>Explore Portfolio</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <span>Browse Full Portfolio</span>
+                  <ArrowRight className="w-4 h-4 text-[#d4af37]" />
                 </button>
 
                 <button
-                  onClick={onOpenConstructions}
-                  className="px-5 py-3 text-xs sm:text-sm font-medium text-white bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  onClick={onOpenViewing}
+                  className="px-5 py-2.5 text-xs sm:text-sm font-medium text-[#e5c158] hover:text-white bg-transparent hover:bg-white/5 border border-[#d4af37]/35 rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  Constructions
+                  Schedule Tuesday Site Visit
                 </button>
 
                 <button
                   onClick={onOpenChat}
-                  className="px-4 py-3 text-xs sm:text-sm font-medium text-slate-300 hover:text-[#e5c158] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-300 hover:text-[#e5c158] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Ask Ola AI
                 </button>
@@ -157,7 +284,7 @@ export const VideoHero: React.FC<VideoHeroProps> = ({
           </div>
 
           {/* RIGHT-HAND SIDE: Cinema Showcase Video */}
-          <div className="lg:col-span-6 order-2 flex flex-col">
+          <div className="lg:col-span-5 order-2 flex flex-col">
             <div className="flex-1 bg-[#0b111c]/88 backdrop-blur-xl border border-white/12 rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between">
               {/* Video Viewport */}
               <div className="relative flex-1 min-h-[380px] sm:min-h-[450px] bg-[#06090f] overflow-hidden">
@@ -172,7 +299,7 @@ export const VideoHero: React.FC<VideoHeroProps> = ({
                   ref={videoRef}
                   src={DEFAULT_HERO_VIDEO_URL}
                   poster={DEFAULT_HERO_POSTER}
-                  preload="auto"
+                  preload="metadata"
                   autoPlay
                   muted={isMuted}
                   loop

@@ -25,7 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems: { label: string; page: PageType }[] = [
-    { label: 'About', page: 'about' },
+    { label: 'About Us', page: 'about' },
     { label: 'Properties', page: 'properties' },
     { label: 'Constructions', page: 'constructions' },
     { label: 'Corridors', page: 'corridors' },
@@ -37,7 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-[#090e17]/90 backdrop-blur-xl border-b border-white/10 text-slate-100">
       {/* 3-Zone Top Bar Contract */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-[84px] flex items-center justify-between gap-4 xl:gap-8">
         {/* Zone 1: Brand Crest */}
         <button
           onClick={() => {
@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
 
         {/* Zone 2: Refined Single-Line Editorial Links */}
-        <nav className="hidden lg:flex items-center gap-7 text-[13px] font-medium tracking-wide">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] font-medium tracking-wide">
           <button
             onClick={() => {
               onNavigate('home');
@@ -102,19 +102,20 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Zone 3: Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <button
             onClick={onOpenViewing}
-            className="px-4 py-2.5 text-xs font-semibold tracking-wider uppercase text-[#090e17] bg-[#d4af37] hover:bg-[#e5c158] rounded-lg transition-colors shadow-lg shadow-black/30 whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-2"
+            className="px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-[#090e17] bg-[#d4af37] hover:bg-[#e5c158] rounded-lg transition-colors shadow-lg shadow-black/30 whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 sm:gap-2"
           >
             <Calendar className="w-3.5 h-3.5" />
-            <span>Book Inspection</span>
+            <span className="sm:hidden">Book Tour</span>
+            <span className="hidden sm:inline">Book Inspection</span>
           </button>
 
           {/* Mobile hamburger button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-slate-200 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] rounded-lg"
+            className="lg:hidden p-2 text-slate-200 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] rounded-lg cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

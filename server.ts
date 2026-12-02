@@ -1738,11 +1738,24 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(__dirname, 'dist');
-    app.use(express.static(distPath));
+    app.use('/assets', express.static(path.join(distPath, 'assets'), {
+      maxAge: '7d',
+      etag: true,
+      setHeaders: (res, filePath) => {
+        if (/\.[a-f0-9]{8,}\.(js|css)$/i.test(filePath) || /-[A-Za-z0-9_-]{6,}\.(js|css)$/i.test(filePath)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        }
+      },
+    }));
+    app.use(express.static(distPath, {
+      maxAge: '1h',
+      etag: true,
+    }));
     app.get('*', (req, res) => {
       if (req.path.startsWith('/api/')) {
         return res.status(404).json({ error: 'API route not found' });
       }
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
