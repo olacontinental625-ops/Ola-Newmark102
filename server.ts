@@ -1650,10 +1650,33 @@ function buildZipBufferFromDir(
   };
 }
 
+function getLatestMtimeMs(targetPath: string): number {
+  if (!fs.existsSync(targetPath)) return 0;
+  const stat = fs.statSync(targetPath);
+  if (stat.isFile()) return stat.mtimeMs;
+  if (!stat.isDirectory()) return 0;
+  let latest = stat.mtimeMs;
+  for (const entry of fs.readdirSync(targetPath, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name === 'dist' || entry.name.startsWith('.git')) continue;
+    const childMtime = getLatestMtimeMs(path.join(targetPath, entry.name));
+    if (childMtime > latest) latest = childMtime;
+  }
+  return latest;
+}
+
 let pendingDistBuild: Promise<void> | null = null;
 async function ensureDistBuilt(): Promise<string> {
   const distDir = path.resolve(__dirname, 'dist');
-  if (fs.existsSync(path.join(distDir, 'index.html'))) {
+  const distIndex = path.join(distDir, 'index.html');
+  const distMtime = fs.existsSync(distIndex) ? fs.statSync(distIndex).mtimeMs : 0;
+  const sourceMtime = Math.max(
+    getLatestMtimeMs(path.resolve(__dirname, 'src')),
+    getLatestMtimeMs(path.resolve(__dirname, 'public')),
+    getLatestMtimeMs(path.resolve(__dirname, 'index.html')),
+    getLatestMtimeMs(path.resolve(__dirname, 'vite.config.ts'))
+  );
+
+  if (distMtime > 0 && distMtime >= sourceMtime) {
     return distDir;
   }
   if (!pendingDistBuild) {
@@ -1663,6 +1686,9 @@ async function ensureDistBuilt(): Promise<string> {
         await build({
           root: __dirname,
           logLevel: 'silent',
+          build: {
+            emptyOutDir: true,
+          },
         });
       } finally {
         pendingDistBuild = null;
